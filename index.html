@@ -3088,6 +3088,7 @@ html.rb24-ui-large.rubrum-law-focus body #m #toc>summary {white-space:normal;ove
 @media(prefers-reduced-motion:reduce) {html.rubrum-law-focus *,html.rubrum-law-focus *::before {scroll-behavior:auto!important}}
 }
 </style>
+<link rel="stylesheet" href="rubrum-design.css">
 <header id="rb23-app-header" aria-label="Rubrum App-Kopf">
 <a href="#start" class="brand" id="brand-home" aria-label="Rubrum – Startseite"><img id="brand-icon" alt="" width="30" height="30"><strong class="rb-brand-name">Rubrum<small class="rb-current" aria-hidden="true">Start</small></strong></a>
 <nav class="seg" aria-label="Arbeitsbereiche"><a id="vk" href="#skripte">Skripte</a><a id="vr" href="#lesen">Gesetze</a><a id="vw" href="#woche">Planer</a><a id="vl" href="#lernen">Lernen</a><a id="vs" href="#markierungen">Markierungen</a><a id="vf" href="#faecher">Fächer</a><a id="vn" href="#links">Links</a></nav>
@@ -6322,7 +6323,15 @@ function buildSet(){
       const select=el('select');select.setAttribute('aria-label','Farbschema');
       for(const [id,n] of THEMES){const option=el('option',null,n);option.value=id;select.append(option)}
       select.value=preferredTheme();select.onchange=()=>{S.theme=select.value;try{localStorage.setItem('gesetzeapp.theme',select.value)}catch{}save();draw()};
-      display.append(select);th.parentElement.querySelector('.sh').after(display,reading);
+      const material=el('label','rb-focus-material'),opaque=el('input');opaque.type='checkbox';opaque.id='rb22-reduce-transparency';
+      opaque.checked=document.documentElement.dataset.rb22Reduce==='true';
+      opaque.onchange=()=>{
+        document.documentElement.dataset.rb22Reduce=String(opaque.checked);
+        try{localStorage.setItem('rubrum.accessibility.reduceTransparency',String(opaque.checked))}catch{}
+        window.RubrumMaterial?.refresh();
+      };
+      material.append(opaque,el('span',null,'Kopfleiste deckend anzeigen'));
+      display.append(select);th.parentElement.querySelector('.sh').after(display,material,reading);
     }
     const lg=$('#lg');lg.replaceChildren();legend(lg);
     return;
@@ -8712,7 +8721,7 @@ window.RB2=(()=>{
     d.addEventListener('cancel',e=>{if(d.rbDirtyCheck?.()){e.preventDefault();void d.close()}});
     d.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing&&!e.defaultPrevented&&[...document.querySelectorAll('dialog[open]')].at(-1)===d){e.preventDefault();void d.close()}});
     d.setAttribute('aria-label',title);head.append(h,icon('close','Schließen',()=>d.close()));d.append(head);
-    d.addEventListener('close',()=>{d.remove();if(opener?.isConnected)opener.focus({preventScroll:true})},{once:true});
+    d.addEventListener('close',()=>{d.remove();if(!d.rbSkipOpener&&opener?.isConnected)opener.focus({preventScroll:true})},{once:true});
     document.body.append(d);return d;
   }
   function protectForm(d,form,extra=()=>null){
@@ -8934,8 +8943,16 @@ window.RB2=(()=>{
     query.setAttribute('role','combobox');query.setAttribute('aria-controls',results.id);query.setAttribute('aria-expanded','true');query.setAttribute('aria-autocomplete','list');
     status.setAttribute('role','status');status.setAttribute('aria-atomic','true');top.append(query,filter);const recovery=node('div','rb3-search-actions');d.append(top,status,recovery,results);
     const commands=[['Gesetz importieren',()=>modal('add')],['Gesetzesbibliothek',library],['Neue Aufgabe',()=>editTask(null)],['Aufgaben öffnen',()=>openView('tasks')],['Planer öffnen',()=>openView('week')],['PDF-Archiv',()=>openView('skr')],['Markierungen',()=>openView('sum')],['OneNote-Link festlegen',()=>configureLink(S,'oneNoteUrl','OneNote-Standardlink')],['Leseeinstellungen',readerSettings]];
+    // A successful selection hands focus to its destination, after native dialog close.
+    // Escape and ordinary dismissal still return focus to the opener.
+    function choose(fn){
+      if(!d.open)return;
+      d.rbSkipOpener=true;
+      d.addEventListener('close',fn,{once:true});
+      d.rbForceClose();
+    }
     function add(label,sub,fn,kind='Norm',titleMatch=query.value.trim(),excerptMatch=query.value.trim()){
-      const row=b('',()=>{d.close();if(query.value.trim()){const w=ws();w.searchHistory=[query.value.trim(),...w.searchHistory.filter(x=>x!==query.value.trim())].slice(0,15);changed()}fn()},'rb2-search-result');
+      const row=b('',()=>choose(()=>{if(query.value.trim()){const w=ws();w.searchHistory=[query.value.trim(),...w.searchHistory.filter(x=>x!==query.value.trim())].slice(0,15);changed()}fn()}),'rb2-search-result');
       row.id='rb2-result-'+rows.length;row.setAttribute('role','option');row.tabIndex=-1;
       const title=node('strong'),preview=node('small');highlight(title,label,titleMatch);highlight(preview,sub,excerptMatch);
       row.append(node('span','rb2-result-kind',kind),title,preview);results.append(row);rows.push(row);
@@ -8947,7 +8964,7 @@ window.RB2=(()=>{
       recovery.replaceChildren();
       if(!rubrumArchive&&(!S.laws.length||v&&!hits.length)){
         if(filter.value)recovery.append(b('Alle Gesetze durchsuchen',()=>{filter.value='';render();query.focus()}));
-        recovery.append(b('Gesetz importieren',()=>{d.close();modal('add')},S.laws.length?'':'p'));
+        recovery.append(b('Gesetz importieren',()=>choose(()=>modal('add')),S.laws.length?'':'p'));
       }
       for(const hit of hits.slice(0,60)){
         const {l,p}=hit,source=sentenceDisplay(p.text);
@@ -10046,7 +10063,7 @@ window.RB2=(()=>{
     if(markReturn){
       const target=markReturn;markReturn=null;
       const button=[...list.querySelectorAll('[data-mark-ref]')].find(el=>el.dataset.markRef===JSON.stringify([target.law,target.key,target.start]));
-      if(button)requestAnimationFrame(()=>{if(button.isConnected){scrollTo(0,target.y);if(button.getBoundingClientRect().top<80||button.getBoundingClientRect().bottom>innerHeight)button.scrollIntoView({block:'center'});button.focus({preventScroll:true})}});
+      if(button)requestAnimationFrame(()=>{if(button.isConnected){scrollTo(0,target.y);if(button.getBoundingClientRect().top<Math.max(0,$('#rb23-app-header')?.getBoundingClientRect().bottom||0)+8||button.getBoundingClientRect().bottom>innerHeight)button.scrollIntoView({block:'center'});button.focus({preventScroll:true})}});
     }
   }
   function subjectLinksPanel(m){
@@ -10267,7 +10284,7 @@ bootRubrum();
 (() => {
  'use strict';
  const root=document.documentElement, NS='http://www.w3.org/2000/svg';
- const selector='body>header,#rb-primary-nav,#hb,#m .norm-nav,#m .law-pencil,'+
+ const selector=!rubrumArchive?'[data-rb-legacy-glass]':'body>header,#rb-primary-nav,#hb,#m .norm-nav,#m .law-pencil,'+
   '#sv .svb,#sv .ink-dock,#sv .svr,#sv>.ink-eraser-bar,.pop,'+
   'dialog.rb2-dialog>.rb2-dialog-head,#st .sheet>.sh,.rb23-reader-menu';
  const mq=q=>window.matchMedia(q);

@@ -1,15 +1,19 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'rubrum-offline:' + scope.pathname + ':';
-const cacheName = cachePrefix + '23';
+const cacheName = cachePrefix + '24';
 const home = new URL('./', scope).href;
 const archive = new URL('archiv.html', scope).href;
 const manifest = new URL('manifest.webmanifest', scope).href;
+const design = new URL('rubrum-design.css', scope).href;
 const syncPath = new URL('api/rubrum-snapshot', scope).href;
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
-    await cache.addAll([home, manifest].map(url => new Request(url, { cache: 'reload' })));
+    await cache.addAll([home, manifest, design].map(url => new Request(url, { cache: 'reload' })));
+    // The archive is unchanged. Carry forward an already downloaded offline copy.
+    const previous = await caches.match(archive);
+    if (previous) { try { await cache.put(archive, previous); } catch { /* Network refresh can retry. */ } }
     await self.skipWaiting();
   })());
 });
@@ -87,7 +91,7 @@ self.addEventListener('fetch', event => {
     event.respondWith(loadApp(request));
   } else if (url.pathname === new URL(archive).pathname && !url.search) {
     event.respondWith(loadApp(request, archive));
-  } else if (request.url === manifest) {
-    event.respondWith(caches.open(cacheName).then(async cache => (await cache.match(manifest)) ?? fetch(request)));
+  } else if (request.url === manifest || request.url === design) {
+    event.respondWith(caches.open(cacheName).then(async cache => (await cache.match(request)) ?? fetch(request)));
   }
 });

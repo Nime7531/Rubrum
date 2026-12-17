@@ -1,0 +1,171 @@
+/* Rubrum · Papier & Bordeaux. Screen-only; archive and print keep their own styles. */
+@media screen {
+:root.rubrum-law-focus {
+  --bg:#f4efe9;--pane:#eee7de;--card:#fffdf9;--fg:#272128;--mut:#635761;--bd:#dacfc6;
+  --ac:#7c2845;--acf:#fff;--lk:#77243e;--rb-field:#f8f2ed;--rb-control-edge:#8b7781;
+  --rb-focus:#7c2845;--rb-selection:#f1dfe5;--rb-selection-edge:#7c2845;
+  --rb22-control:#eee7e2;--rb22-hover:#e7dcd5;--rb22-rgb:255 252 249;
+  --rd-ink-accent:#71243f;--rd-chrome:#fcf8f3;--rd-chrome-rgb:252 248 243;
+  --rd-shadow:0 6px 24px rgb(52 27 38 / .10);
+  --rd-space-1:.25rem;--rd-space-2:.5rem;--rd-space-3:.75rem;--rd-space-4:1rem;
+  --rd-control-radius:.625rem;--rd-panel-radius:1rem;--rd-sheet-radius:1.25rem;
+  --rd-hit:44px;--rd-caption:.8125rem;--rd-label:.875rem;--rd-title:1.25rem;
+  --rd-motion:160ms;--rd-ease:cubic-bezier(.2,.8,.2,1);
+  --rd-system:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --rd-serif:ui-serif,Georgia,serif;
+}
+:root.rubrum-law-focus[data-theme=dunkel] {
+  --bg:#19151a;--pane:#211a22;--card:#241e25;--fg:#f8eff5;--mut:#cdbdc9;--bd:#4a3b46;
+  --ac:#f3b4cd;--acf:#37152a;--lk:#fac2da;--rb-field:#322733;--rb-control-edge:#9f8597;
+  --rb-focus:#ffc4e0;--rb-selection:#482d40;--rb-selection-edge:#f3b4cd;
+  --rb22-control:#342933;--rb22-hover:#483646;--rb22-rgb:44 34 44;
+  --rd-ink-accent:#ffc4df;--rd-chrome:#271e28;--rd-chrome-rgb:39 30 40;
+  --rd-shadow:0 6px 24px rgb(0 0 0 / .26);
+}
+:root.rubrum-law-focus[data-theme=mittel] {
+  --bg:#141b28;--pane:#1b2433;--card:#202c3d;--fg:#f3f4f8;--mut:#bbc6d7;--bd:#3b4a60;
+  --ac:#efbbd2;--acf:#301824;--lk:#f4c5da;--rb-field:#28364a;--rb-control-edge:#8999b2;
+  --rb-focus:#efbbd2;--rb-selection:#42364d;--rb-selection-edge:#efbbd2;
+  --rb22-control:#303f54;--rb22-hover:#3b4c65;--rb22-rgb:30 40 56;
+  --rd-ink-accent:#ffcee3;--rd-chrome:#202c3d;--rd-chrome-rgb:32 44 61;
+  --rd-shadow:0 6px 24px rgb(0 0 0 / .23);
+}
+html.rubrum-law-focus body {font-family:var(--rd-system);background:var(--bg)}
+html.rubrum-law-focus body::before {display:none!important}
+html.rubrum-law-focus body #app>aside#sb:empty {display:none!important}
+html.rubrum-law-focus body>header#rb23-app-header {
+  background:var(--rd-chrome)!important;border-color:var(--bd);box-shadow:var(--rd-shadow);
+  border-radius:var(--rd-sheet-radius);padding-block:var(--rd-space-1)!important;
+  margin-bottom:var(--rd-space-2);
+}
+@supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))) {
+  @media (prefers-contrast:no-preference) and (forced-colors:none) {
+    html.rubrum-law-focus[data-rb22-material=glass] body>header#rb23-app-header {
+      background:rgb(var(--rd-chrome-rgb) / .95)!important;
+      -webkit-backdrop-filter:blur(16px) saturate(1.05);backdrop-filter:blur(16px) saturate(1.05);
+    }
+  }
+}
+html.rubrum-law-focus body #rb23-app-header #rb-primary-nav .rbw-nav-action {
+  border-radius:var(--rd-control-radius);font-size:var(--rd-label);font-weight:620;
+}
+html.rubrum-law-focus body #rb23-app-header #rb-primary-nav .rbw-nav-action[aria-current=page] {
+  color:var(--rd-ink-accent);background:var(--rb-selection)!important;font-weight:750;
+  box-shadow:inset 0 -2px 0 var(--rb-selection-edge)!important;
+}
+html.rubrum-law-focus body #rb23-app-header>:is(#phone-search,#gear) {
+  border-radius:var(--rd-control-radius);background:transparent!important;box-shadow:none;
+}
+html.rubrum-law-focus body #m .rb3-reading-toolbar {
+  background:transparent!important;border:0;border-bottom:1px solid var(--bd);
+  border-radius:0;padding:0 0 var(--rd-space-1);
+}
+html.rubrum-law-focus body #m .rb3-reading-toolbar :is(.rb2-icon,.rb3-cite) {
+  border-radius:var(--rd-control-radius);
+}
+html.rubrum-law-focus body #m .rb3-reading-toolbar :is(.rb2-icon,.rb3-cite) {background:transparent!important}
+html.rubrum-law-focus body #m .rb3-reading-toolbar .rb3-cite {color:var(--rd-ink-accent);font-weight:750}
+html.rubrum-law-focus body #m>.law-pencil.rb3-pencil {
+  border-radius:var(--rd-control-radius);background:var(--rd-chrome)!important;
+  border-color:var(--bd);box-shadow:none!important;
+}
+html.rubrum-law-focus body #m>.law-pencil.rb3-pencil>button {
+  background:transparent;border-radius:var(--rd-control-radius);min-height:var(--rd-hit);
+}
+html.rubrum-law-focus body #m>.law-pencil.rb3-pencil[data-active=true]>.rb3-mode {
+  color:var(--rd-ink-accent);background:var(--rb-selection);
+}
+html.rubrum-law-focus body #m>.law-pencil.rb3-pencil>.rb3-palette {
+  border-radius:var(--rd-panel-radius);box-shadow:var(--rd-shadow);
+}
+html.rubrum-law-focus body #m #toc:not([open]) {
+  border-radius:var(--rd-control-radius);box-shadow:none!important;
+  background:transparent!important;border-color:transparent;margin-block:0 var(--rd-space-2);
+}
+html.rubrum-law-focus body #m .rb-law-paper {border-radius:var(--rd-panel-radius)}
+html.rubrum-law-focus body #m .rb-law-paper>.ph {padding-bottom:var(--rd-space-1);margin-bottom:var(--rd-space-3)}
+html.rubrum-law-focus body #m .rb-law-paper>.ph h2 {
+  font-family:var(--rd-serif);font-size:var(--rd-title);line-height:1.2;font-weight:700;letter-spacing:normal;
+}
+html.rubrum-law-focus body #m .rb-law-paper .rb2-law-caption {
+  font-size:var(--rd-caption);line-height:1.35;color:var(--mut);white-space:normal;
+  overflow-wrap:anywhere;margin-bottom:var(--rd-space-1);
+}
+html.rubrum-law-focus body #m .rb-law-paper>.txt {
+  color:var(--fg);line-height:1.52;max-inline-size:68ch;
+}
+html.rubrum-law-focus body .rb2-dialog {
+  color:var(--fg);background:var(--card)!important;border-radius:var(--rd-sheet-radius);
+  box-shadow:var(--rd-shadow);
+}
+html.rubrum-law-focus body .rb2-dialog-head h2,html.rubrum-law-focus body .rb3-empty h2 {
+  font-size:var(--rd-title);font-weight:700;line-height:1.25;overflow-wrap:anywhere;
+}
+html.rubrum-law-focus body .rb2-dialog .rb2-search-result {
+  border-radius:var(--rd-control-radius);background:var(--card);border-color:var(--bd);
+}
+html.rubrum-law-focus body .rb2-dialog .rb2-search-result[aria-selected=true] {
+  background:var(--rb-selection);border-color:var(--rb-selection-edge);
+}
+html.rubrum-law-focus body .rb2-dialog .rb2-search-result small {
+  color:var(--mut);overflow-wrap:anywhere;
+}
+html.rubrum-law-focus body .rb2-dialog .rb2-result-kind {color:var(--mut);overflow-wrap:anywhere}
+html.rubrum-law-focus body :is(.rb2-dialog,#m,#md,#st) :is(input:not([type=checkbox],[type=range],[type=file],[type=color]),select,textarea) {
+  border-color:var(--rb-control-edge);
+}
+html.rubrum-law-focus body .rb3-empty {border-radius:var(--rd-panel-radius);padding:var(--rd-space-4)}
+html.rubrum-law-focus body .rb3-empty-symbol {color:var(--rd-ink-accent);font-family:var(--rd-serif)}
+html.rubrum-law-focus body #m .rb2-mark-entry {border-radius:var(--rd-panel-radius)}
+html.rubrum-law-focus body #m .rb2-mark-quote {
+  border-inline-start-width:3px;padding-inline-start:var(--rd-space-3);
+}
+html.rubrum-law-focus body #m .rb2-mark-quote button {min-height:var(--rd-hit)}
+html.rubrum-law-focus body #m .rb2-mark-quote strong {font-size:var(--rd-caption)}
+html.rubrum-law-focus body :is(.rb3-reading-toolbar,.rb3-pencil,#rb23-app-header) button:not(:disabled) {
+  transition:background-color var(--rd-motion) var(--rd-ease),color var(--rd-motion) var(--rd-ease);
+}
+@media (hover:hover) {
+  html.rubrum-law-focus body #m .rb3-reading-toolbar button:not(:disabled):hover,
+  html.rubrum-law-focus body #rb23-app-header>:is(#phone-search,#gear):hover {background:var(--rb22-hover)!important}
+}
+html.rubrum-law-focus :is(button,a[href],summary,input,select,textarea):focus-visible {
+  outline:2px solid var(--rb-focus);outline-offset:2px;
+}
+html.rubrum-law-focus body #m .rb-law-paper :is(h2,mark):focus-visible {
+  outline:2px solid var(--rb-focus);outline-offset:3px;
+}
+html.rubrum-law-focus body .rb-focus-material {
+  display:flex;align-items:center;gap:var(--rd-space-2);min-height:var(--rd-hit);
+  margin-block:var(--rd-space-1);cursor:pointer;
+}
+html.rubrum-law-focus body .rb-focus-material input {accent-color:var(--ac)}
+@media (min-width:1020px) {
+  html.rubrum-law-focus:not(.rb24-ui-large) body>header#rb23-app-header>#rb-primary-nav {
+    justify-content:flex-start;padding-inline-start:var(--rd-space-2)!important;
+  }
+  html.rubrum-law-focus:not(.rb24-ui-large) body #rb23-app-header #rb-primary-nav .rbw-nav-action {
+    flex:0 0 auto;padding-inline:var(--rd-space-4);
+  }
+  html.rubrum-law-focus body #m .rb3-reading-toolbar {max-inline-size:36rem}
+}
+@media (max-width:430px) {
+  html.rubrum-law-focus body #m .rb-law-paper {padding:var(--rd-space-3)}
+  html.rubrum-law-focus body #rb23-app-header #rb-primary-nav .rbw-nav-action {
+    font-size:var(--rd-caption);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html.rubrum-law-focus body :is(.rb3-reading-toolbar,.rb3-pencil,#rb23-app-header) button {transition:none!important}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
+  html.rubrum-law-focus body>header#rb23-app-header {
+    background:var(--rd-chrome)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+}
+@media (forced-colors:active) {
+  html.rubrum-law-focus body #rb23-app-header #rb-primary-nav .rbw-nav-action[aria-current=page] {border:2px solid Highlight}
+  html.rubrum-law-focus body .rb2-dialog .rb2-search-result[aria-selected=true] {border:2px solid Highlight}
+  html.rubrum-law-focus :focus-visible {outline-color:Highlight!important}
+}
+}

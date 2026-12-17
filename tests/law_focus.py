@@ -44,7 +44,7 @@ def layout_and_marks(browser, url, width, dark, unavailable=None):
     page.locator('#phone-search').click()
     assert page.locator('dialog[open] [role=status]').inner_text()=='Noch kein Gesetz importiert.'
     page.locator('dialog[open]').get_by_role('button', name='Gesetz importieren', exact=True).click()
-    assert page.get_by_role('link', name='Gesetzestexte bei Gesetze im Internet').is_visible()
+    page.get_by_role('link', name='Gesetzestexte bei Gesetze im Internet').wait_for()
     page.locator('#mn').fill('EStG')
     page.locator('#mx').fill(LAW)
     page.locator('#mo').click()
@@ -68,8 +68,20 @@ def layout_and_marks(browser, url, width, dark, unavailable=None):
     page.locator('#phone-search').click()
     page.locator('dialog[open] input[type=search]').fill('EStG § 2')
     page.locator('dialog[open] [role=option]').filter(has_text='EStG · § 2').first.click()
-    page.wait_for_function("normFocus==='§ 2'")
+    page.wait_for_function("normFocus==='§ 2' && document.activeElement.matches('.rb-law-paper h2')")
     assert page.locator('.rb-law-paper').first.get_attribute('data-k') == '§ 2'
+    # Native dialog dismissal returns to the opener; Enter hands off to the norm.
+    page.locator('#phone-search').click()
+    page.locator('dialog[open] input[type=search]').press('Escape')
+    page.wait_for_function("!document.querySelector('dialog[open]') && document.activeElement.id==='phone-search'")
+    page.locator('#phone-search').click()
+    page.locator('dialog[open] input[type=search]').fill('EStG § 1')
+    page.locator('dialog[open] input[type=search]').press('Enter')
+    page.wait_for_function("normFocus==='§ 1' && document.activeElement.matches('.rb-law-paper h2')")
+    page.locator('#phone-search').click()
+    page.locator('dialog[open] input[type=search]').fill('EStG § 2')
+    page.locator('dialog[open] input[type=search]').press('Enter')
+    page.wait_for_function("normFocus==='§ 2' && document.activeElement.matches('.rb-law-paper h2')")
     page.locator('#m .txt').first.scroll_into_view_if_needed()
     page.evaluate("""() => {const w=document.createTreeWalker(document.querySelector('#m .txt'),NodeFilter.SHOW_TEXT);let t;while((t=w.nextNode())&&t.length<=10){}if(!t)throw Error('Kein markierbarer Text');const r=document.createRange();r.setStart(t,1);r.setEnd(t,9);getSelection().removeAllRanges();getSelection().addRange(r)}""")
     page.locator('#hb button[aria-label="Gelb"]').click()
@@ -98,6 +110,7 @@ def layout_and_marks(browser, url, width, dark, unavailable=None):
             unavailable[0]=False
     assert page.locator('.rb-law-paper mark').first.count() == 1
     assert 'stelle=' in deep
+    assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--rd-hit').trim()")== '44px'
     page.goto(url+'#start')
     page.wait_for_function("normFocus==='§ 2'")
     assert page.locator('.rb-law-paper').first.get_attribute('data-k') == '§ 2'
