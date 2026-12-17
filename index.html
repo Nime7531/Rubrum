@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta name="rubrum-build" content="Gesetzesfokus 1.0"><script>
+<html lang="de"><head><meta name="rubrum-build" content="Gesetzesfokus 1.1"><script>
 const rubrumArchive=false; // Der vollständige Altstand liegt separat in archiv.html.
 document.documentElement.classList.add('rubrum-law-focus');
 </script><meta charset="utf-8">
@@ -3015,6 +3015,79 @@ html[data-workspace=read] #m #toc>summary{min-height:44px;align-content:center}
  @media (min-width:720px) and (max-width:1010px) {html.rubrum-law-focus body>header#rb23-app-header{margin-inline:8px}}
  }
 </style>
+<style id="rubrum-lesefluss">
+@media screen {
+html.rubrum-law-focus {--rf-gap:.5rem;--rf-radius:14px;--rf-stroke:var(--bd);--rf-surface:var(--card);--rf-accent:var(--ac)}
+html.rubrum-law-focus body>header#rb23-app-header {border:1px solid var(--rf-stroke);box-shadow:0 3px 12px #17121912;background:var(--rf-surface)!important}
+html.rubrum-law-focus body #rb23-app-header #rb-primary-nav .rbw-nav-action {min-inline-size:44px;white-space:nowrap;overflow-wrap:normal;line-height:1.13}
+html.rubrum-law-focus body #rb23-app-header #rb-primary-nav [data-section=read] {flex:.78}
+html.rubrum-law-focus body #rb23-app-header #rb-primary-nav [data-section=sum] {flex:1.22}
+html.rb24-ui-large.rubrum-law-focus body>header#rb23-app-header {grid-template-columns:0 minmax(0,1fr) 44px 44px}
+html.rb24-ui-large.rubrum-law-focus body>header#rb23-app-header>#brand-home {display:none!important}
+html.rb24-ui-large.rubrum-law-focus body>header#rb23-app-header>#rb-primary-nav {grid-area:1 / 1 / 2 / -1}
+html.rb24-ui-large.rubrum-law-focus body>header#rb23-app-header>#phone-search {grid-area:2 / 3}
+html.rb24-ui-large.rubrum-law-focus body>header#rb23-app-header>#gear {grid-area:2 / 4}
+html.rb24-ui-large.rubrum-law-focus body #rb23-app-header #rb-primary-nav .rbw-nav-action {white-space:normal;overflow-wrap:anywhere}
+html.rubrum-law-focus body #rb23-app-header #rb-primary-nav .rbw-nav-action[aria-current=page] {background:var(--rb-selection,var(--rf-surface));color:var(--fg);font-weight:750}
+html.rubrum-law-focus body #m .rb2-reader-head {margin:0 0 .4rem;padding:0;gap:4px}
+html.rubrum-law-focus body #m .rb3-reading-toolbar {display:flex!important;flex-wrap:nowrap;align-items:center;gap:1px;min-width:0;padding:2px;border:1px solid var(--rf-stroke);border-radius:var(--rf-radius);background:var(--rf-surface);box-shadow:none}
+html.rubrum-law-focus body #m .rb3-reading-toolbar .rb2-icon {flex:0 0 44px;min-width:44px;min-height:44px;margin:0}
+html.rubrum-law-focus body #m .rb3-reading-toolbar>.rb23-more-trigger {margin:0}
+html.rubrum-law-focus body #m .rb3-reading-toolbar>.norm-nav {position:static!important;display:flex!important;flex:1;align-items:center;justify-content:center;flex-wrap:nowrap!important;width:auto;min-width:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none!important;background:transparent!important;gap:1px}
+html.rubrum-law-focus body #m .rb3-reading-toolbar>.norm-nav::before,html.rubrum-law-focus body #m .rb3-reading-toolbar>.norm-nav::after {display:none!important}
+html.rubrum-law-focus body #m .rb3-reading-toolbar>.norm-nav>button {margin:0;min-height:44px;min-width:44px;box-shadow:none;background:transparent}
+html.rubrum-law-focus body #m .rb3-cite {min-width:0!important;flex:1;text-align:center;padding:4px 2px;font-size:.86rem;font-weight:720;line-height:1.15;white-space:normal;overflow-wrap:anywhere;background:var(--rb-selection,var(--rf-surface))!important;color:var(--fg)}
+html.rubrum-law-focus body #m .rb-focus-mark-return {order:-1;min-height:44px;margin:0 0 2px;width:fit-content;color:var(--fg)}
+html.rubrum-law-focus body #m>.law-pencil.rb3-pencil {display:grid!important;grid-template-columns:minmax(0,1fr) 44px 44px;position:sticky;top:var(--rb23-header-offset,62px);z-index:6;gap:2px;width:100%;margin:0 0 .5rem;padding:2px;box-shadow:none;border:1px solid var(--rf-stroke);background:var(--rf-surface);border-radius:var(--rf-radius);box-sizing:border-box}
+html.rubrum-law-focus body #m>.law-pencil.rb3-pencil>button {display:flex!important;align-items:center;justify-content:center;width:100%;min-width:0;min-height:44px;box-shadow:none}
+html.rubrum-law-focus body #m>.law-pencil.rb3-pencil>.rb3-mode {justify-content:flex-start;padding:4px .6rem;gap:.45rem;min-width:44px;font-size:.87rem;font-weight:670;white-space:normal;overflow-wrap:anywhere}
+html.rubrum-law-focus body #m>.law-pencil.rb3-pencil[data-active=true]>.rb3-mode {color:var(--fg);background:var(--rb-selection,var(--rf-surface))}
+html.rubrum-law-focus body .rb3-mode-color {display:inline-grid;flex:0 0 19px;height:19px;border-radius:50%;place-items:center}
+html.rubrum-law-focus body [data-active=false] .rb3-mode-color::before {content:'✎';font-style:normal;font-size:17px}
+html.rubrum-law-focus body #m>.law-pencil.rb3-pencil>.rb3-palette[hidden] {display:none!important}
+html.rubrum-law-focus body #m>.law-pencil.rb3-pencil>.rb3-palette {position:absolute;right:0;top:calc(100% + 4px);display:flex!important;flex-wrap:wrap;justify-content:center;gap:3px;max-width:100%;box-sizing:border-box;padding:4px;border:1px solid var(--rf-stroke);border-radius:var(--rf-radius);background:var(--rf-surface);box-shadow:0 8px 24px #1212182b;z-index:2}
+html.rubrum-law-focus body #m>.law-pencil.rb3-pencil>.rb3-palette button {display:grid;place-items:center;width:44px;min-width:44px;height:44px;border:0;background:transparent;box-shadow:none}
+html.rubrum-law-focus body #m .rb3-palette button i {width:23px;height:23px;border:1px solid var(--rf-stroke);border-radius:50%;display:grid;place-items:center}
+html.rubrum-law-focus body #m .rb3-palette button[aria-pressed=true] i {outline:2px solid var(--fg);outline-offset:2px}
+html.rubrum-law-focus body #m .rb-law-paper {background:var(--rf-surface);border-radius:var(--rf-radius);box-shadow:none}
+html.rubrum-law-focus body #m .rb-law-paper>.ph {border-bottom:1px solid var(--rf-stroke);padding-bottom:4px;margin-bottom:.65rem}
+html.rubrum-law-focus body #m .rb-law-paper>.ph>span button {min-width:44px;min-height:44px}
+html.rubrum-law-focus body #m :is(.rb-law-paper h2,.rb-law-paper mark,#toc>summary) {scroll-margin-block-start:calc(var(--rb23-header-offset,62px) + 60px)}
+html.rubrum-law-focus body #m .rb-law-paper>.txt {font-size:calc(var(--rb2-law-size,18px) * var(--rb24-text-scale))!important}
+html.rubrum-law-focus body #m .rb-law-paper>.txt>div {margin-block:.45em}
+html.rubrum-law-focus body .rb3-empty {text-align:start;margin:1.1rem auto;max-width:34rem;padding:1.05rem;border-radius:var(--rf-radius);background:var(--rf-surface);border:1px solid var(--rf-stroke);box-shadow:none}
+html.rubrum-law-focus body .rb3-empty h2 {margin:.3rem 0;font-size:1.22rem}
+html.rubrum-law-focus body .rb3-empty p {max-width:48ch}
+html.rubrum-law-focus body .rb3-empty button {min-height:44px}
+html.rubrum-law-focus body .rb3-empty-symbol {display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--rb-selection,var(--rf-surface));color:var(--fg);font-weight:750}
+html.rubrum-law-focus body .rb3-search-actions {display:flex;flex-wrap:wrap;gap:.4rem}
+html.rubrum-law-focus body .rb3-search-actions button {min-height:44px}
+html.rubrum-law-focus body .rb3-import-source {display:inline-flex;align-items:center;min-height:44px;margin-block:.1rem;color:var(--fg);text-decoration:underline;text-underline-offset:.2em}
+html.rubrum-law-focus body .rb3-import-source[hidden] {display:none}
+html.rubrum-law-focus body #m .rb3-filter-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:.45rem;padding:.4rem}
+html.rubrum-law-focus body #m .rb3-filter-grid :is(button,input,select) {width:100%;min-height:44px;margin:0;min-width:0}
+html.rubrum-law-focus body #m .rb3-export {padding-inline:.4rem}
+html.rubrum-law-focus body #m .rb3-mark-count:not(:empty) {margin:4px 0 .75rem}
+html.rubrum-law-focus body #m .rb3-mark-count:empty {margin:0}
+html.rubrum-law-focus body #m .rb2-mark-entry {border-radius:var(--rf-radius);box-shadow:none}
+html.rubrum-law-focus body #m .rb2-mark-entry>button {min-height:44px}
+html.rubrum-law-focus body #m .rb2-mark-quote {background:var(--rf-surface);border-block:0;gap:2px}
+html.rubrum-law-focus body #m .rb2-mark-quote strong {font-size:.76rem;color:var(--mut);letter-spacing:.015em}
+html.rubrum-law-focus :is(button,a[href],summary,input,select,textarea):focus-visible {outline:2px solid var(--fg);outline-offset:2px}
+html.rb24-ui-large.rubrum-law-focus body #m>.law-pencil.rb3-pencil>button {height:auto!important;line-height:1.15!important;padding-block:6px}
+html.rb24-ui-large.rubrum-law-focus body #m>.law-pencil.rb3-pencil>.rb3-mode {padding-inline:6px;gap:6px;overflow-wrap:break-word}
+html.rb24-ui-large.rubrum-law-focus body #m .rb3-reading-toolbar>.norm-nav>button:not(.rb3-cite) {flex:0 0 44px;width:44px;padding-inline:0}
+html.rb24-ui-large.rubrum-law-focus body #m .rb3-reading-toolbar>.norm-nav>.rb3-cite {height:auto!important;font-size:.81rem!important;line-height:1.12!important}
+html.rb24-ui-large.rubrum-law-focus body #m #toc>summary {white-space:normal;overflow-wrap:anywhere;line-height:1.2;font-size:.86rem}
+@media(min-width:720px) {html.rubrum-law-focus body #m>.law-pencil.rb3-pencil {width:min(100%,460px)}}
+@media(max-width:520px) {
+ html.rb24-ui-large.rubrum-law-focus body>header#rb23-app-header>#rb-primary-nav {display:grid!important;grid-template-columns:1fr}
+ html.rb24-ui-large.rubrum-law-focus body #rb23-app-header #rb-primary-nav .rbw-nav-action {min-height:44px;height:auto;line-height:1.15!important;padding:5px 8px}
+}
+@media(max-width:290px) {html.rubrum-law-focus body #m .rb3-reading-toolbar {gap:0;padding-inline:0}html.rubrum-law-focus body #m .rb3-reading-toolbar>.norm-nav {gap:0}}
+@media(prefers-reduced-motion:reduce) {html.rubrum-law-focus *,html.rubrum-law-focus *::before {scroll-behavior:auto!important}}
+}
+</style>
 <header id="rb23-app-header" aria-label="Rubrum App-Kopf">
 <a href="#start" class="brand" id="brand-home" aria-label="Rubrum – Startseite"><img id="brand-icon" alt="" width="30" height="30"><strong class="rb-brand-name">Rubrum<small class="rb-current" aria-hidden="true">Start</small></strong></a>
 <nav class="seg" aria-label="Arbeitsbereiche"><a id="vk" href="#skripte">Skripte</a><a id="vr" href="#lesen">Gesetze</a><a id="vw" href="#woche">Planer</a><a id="vl" href="#lernen">Lernen</a><a id="vs" href="#markierungen">Markierungen</a><a id="vf" href="#faecher">Fächer</a><a id="vn" href="#links">Links</a></nav>
@@ -3023,7 +3096,7 @@ html[data-workspace=read] #m #toc>summary{min-height:44px;align-content:center}
 <button id="gear" aria-label="Einstellungen" title="Einstellungen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
 </header>
 <div class="storage-alert" data-storage-status role="alert" hidden></div><div id="app"><aside id="sb"></aside><main id="m"></main></div>
-<div id="ts" role="status" aria-live="polite"></div><div id="hb"></div>
+<div id="ts" role="status" aria-live="polite"></div><div id="rb3-mark-feedback" class="sr-only" role="status" aria-atomic="true"></div><div id="hb"></div>
 <div id="st" role="dialog" aria-modal="true" aria-labelledby="settings-title"><div class="sheet"><div class="sh"><span id="settings-title">Einstellungen</span><button id="stx" class="p">Fertig</button></div>
 <div class="lb">Darstellung</div><div class="ths" id="th"></div><div class="rb-glass-settings" id="rb-glass-settings"></div><div class="lb">Hintergrund</div><div class="rb-wallpapers" id="rb-wallpapers" role="group" aria-label="Hintergrund"></div>
 <div class="lb">Markierungsfarben</div><div id="lg"></div>
@@ -3895,14 +3968,14 @@ const m=(S.marks[l.id]||{})[p.key]||{star:false,hl:[]};
 const d=el('div','para rb-law-paper'+(m.star?' star':''));d.dataset.k=p.key;d.dataset.i=pi;
 const h=el('div','ph'),heading=el('h2',null,p.key);heading.tabIndex=-1;h.append(heading);
 const b=el('button',null,m.star?'★ gemerkt':'☆ merken');
-b.onclick=()=>{const mm=getM(l,p.key);mm.star=!mm.star;save();draw()};const sb=el('button',null,ST[m.st||0]);sb.onclick=()=>{const mm=getM(l,p.key);mm.st=((mm.st||0)+1)%3;save();draw()};const up=el('button',null,'↑');up.title='Zum Inhaltsverzeichnis';up.setAttribute('aria-label',up.title);up.onclick=()=>{const t=$('#toc');if(t){t.open=true;t.scrollIntoView({block:'start'});t.querySelector('input')?.focus({preventScroll:true})}};const rb=el('span');rb.style.cssText='display:flex;gap:6px';rb.append(up,b);if(rubrumArchive)rb.insertBefore(sb,b);h.append(rb);
+b.onclick=()=>{const mm=getM(l,p.key);mm.star=!mm.star;save();draw()};const sb=el('button',null,ST[m.st||0]);sb.onclick=()=>{const mm=getM(l,p.key);mm.st=((mm.st||0)+1)%3;save();draw()};const up=el('button'),upIcon=el('span',null,'↑');upIcon.setAttribute('aria-hidden','true');up.append(upIcon);up.title='Zum Inhaltsverzeichnis';up.setAttribute('aria-label',up.title);up.onclick=()=>{const t=$('#toc');if(t){t.open=true;t.scrollIntoView({block:'start'});t.querySelector('input')?.focus({preventScroll:true})}};const rb=el('span');rb.style.cssText='display:flex;gap:6px';rb.append(up,b);if(rubrumArchive)rb.insertBefore(sb,b);h.append(rb);
 const t=renderTxt(l,p,m);if(p.sec)d.append(el('div','mut',p.sec));d.append(h);const ret=el('div','law-script-return noprint');if(rubrumArchive){appendScriptReturns(ret,l,p);if(ret.childElementCount)d.append(ret);}d.append(t);
 if(m.hl.length){
   const labels=el('details','mark-legend');labels.append(el('summary',null,'Kategorien dieser Norm'));
   for(const [s,e,c] of [...m.hl].sort((a,b)=>a[0]-b[0]))labels.append(el('p',null,el('strong',null,cl(c||0)),' · '+p.text.slice(s,e)));
   d.append(labels);
 }
-if(lawUndo?.after===m.hl&&lawUndo.key===p.key&&lawUndo.law===l){
+if(rubrumArchive&&lawUndo?.after===m.hl&&lawUndo.key===p.key&&lawUndo.law===l){
   const undo=inkButton('Markierung wiederherstellen',()=>undoLaw(l));undo.classList.add('restore-mark');d.append(undo);
 }
 if(rubrumArchive)extras(d,l,p,m);
@@ -4219,7 +4292,10 @@ if(!S.laws.length){const d=el('div','para');
 if(view==='sum'){
   d.append(el('h2',null,'Deine Fundstellen'),el('p',null,'Hier findest du gemerkte Normen und markierte Textstellen.'),areaLink('read','Gesetze öffnen'));
 }else{
-  d.append(el('h2',null,'Dein erstes Gesetz'),el('p',null,'Wähle eine Gesetzesdatei oder füge den Volltext ein, um Normen zu lesen und zu markieren.'),inkButton('Gesetz importieren',()=>modal('add')));
+  d.classList.add('rb3-empty');
+  const g=el('span','rb3-empty-symbol','§');g.setAttribute('aria-hidden','true');
+  d.append(g,el('h2',null,'Dein erstes Gesetz'),el('p',null,'Importiere eine XML- oder ZIP-Datei oder füge den Gesetzestext ein. Danach kannst du Fundstellen suchen und markieren.'),inkButton('Gesetz importieren',()=>modal('add')));
+  d.lastElementChild.classList.add('p');
 }
 m.append(d);return}
 if(view==='read'){const l=law();if(!l)return;
@@ -4235,7 +4311,14 @@ normFind.onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();const text=n
 const list=btn(lawListStart===null?'Normliste':'Einzeln lesen',()=>{lawListStart=lawListStart===null?Math.floor(idx/20)*20:null;q='';$('#q').value='';draw();scrollTo(0,0)});
 const prev=btn('‹',()=>goKeep('#m .norm-nav',l.id,ps[idx-1].key)),next=btn('›',()=>goKeep('#m .norm-nav',l.id,ps[idx+1].key));prev.disabled=idx===0;next.disabled=idx>=ps.length-1;
 prev.setAttribute('aria-label','Vorherige Norm');next.setAttribute('aria-label','Nächste Norm');
-bar.append(searchAll,jump,normFind,list,prev,el('strong',null,ps[idx]?.key||'–'),next);m.append(bar,lawPencilBar(l));
+if(rubrumArchive)bar.append(searchAll,jump,normFind,list,prev,el('strong',null,ps[idx]?.key||'–'),next);
+else{
+  bar.setAttribute('role','group');bar.setAttribute('aria-label','In der Vorschrift blättern');
+  const current=btn(l.name+' '+(ps[idx]?.key||''),()=>window.RB2.palette({title:'Norm im Gesetz finden',law:l.id}));
+  current.className='rb3-cite';current.setAttribute('aria-label',l.name+' '+(ps[idx]?.key||'')+' · im Gesetz suchen');
+  bar.append(prev,current,next);
+}
+m.append(bar,lawPencilBar(l));
 if(l.markReview?.length&&!q)m.append(lawIssues(l));
 if(q){
   const results=el('div','para norm-results');results.append(el('b',null,f.length+' Treffer · alle Gesetze'),btn('Suche beenden',()=>{q='';$('#q').value='';draw();focusArea()}));
@@ -4305,6 +4388,7 @@ function applyHl(c,span=pend,pencil=false,context=null){
   keep.push([ns,ne,c]);mm.hl=keep.sort((a,b)=>a[0]-b[0]);
   lawUndo={law:l,key:pp.key,hl:old};deckLaw=null;save();getSelection().removeAllRanges();
   pend=null;$('#hb').style.display='none';if(context)context.refresh();else draw();
+  if(!rubrumArchive)rb3MarkMessage('Markierung gesetzt: '+cl(c));
   return pencil;
 }
 function hbBuild(){const b=$('#hb');b.replaceChildren();CN.forEach((n,c)=>{const x=el('button','cb');x.style.background='var(--h'+c+')';x.title=cl(c);x.setAttribute('aria-label',cl(c));x.onclick=()=>applyHl(c);b.append(x)});
@@ -4704,7 +4788,7 @@ const u=e.usage,txt=u>=1e9?(u/1e9).toLocaleString('de-DE',{maximumFractionDigits
 const kept=await navigator.storage.persisted?.();box.textContent=txt+' belegt'+(kept?' · dauerhaft geschützt':'')}catch{box.textContent=''}}
 async function askPersistOnce(){try{if(localStorage.getItem('rubrum.persistAsked'))return;const granted=await navigator.storage?.persist?.();localStorage.setItem('rubrum.persistAsked',granted?'granted':'denied')}catch{}}
 function modal(m){if(dataBusy)return;mode=m;pendLaw=null;lawReadToken++;$('#mn').value='';$('#mo').disabled=false;openDialog('#md');$('#me').textContent=m==='add'?'Empfohlen: XML-Datei (oder die ZIP davon) von gesetze-im-internet.de – so werden Paragrafen, Absätze und Gliederung sicher erkannt.':'';
-const add=m==='add';$('#xf').value='';$('#xi').disabled=true;$('#xm').checked=false;$('#mn').style.display=add?'block':'none';$('#mf').style.display=add?'block':'none';$('#mf').value='';
+const add=m==='add';const help=$('.rb3-import-source');if(help)help.hidden=!add;$('#xf').value='';$('#xi').disabled=true;$('#xm').checked=false;$('#mn').style.display=add?'block':'none';$('#mf').style.display=add?'block':'none';$('#mf').value='';
 $('#rubrum-network').hidden=add;$('#mt').textContent=add?'Gesetz hinzufügen':'Datensicherung';$('#mb').style.display=add?'none':'flex';
 $('#mx').value='';$('#mx').style.display=add?'block':'none';$('#mo').style.display=add?'':'none';$('#mx').placeholder='Gesetzestext hier einfügen …';
 $('#mo').textContent=add?'Hinzufügen':'Einspielen';if(!add){backupState();storageUse()}}
@@ -4786,7 +4870,7 @@ const b=el('button','li'+(l.id===cur?' on':''));b.append(el('span',null,l.name),
 b.title=l.title||l.name;b.onclick=()=>{if(view==='read'&&l.paras[0]){go(l.id,l.paras[0].key);return}cur=l.id;normFocus=null;lawListStart=null;delArm=false;lim=60;q='';$('#q').value='';if(view==='learn')build();draw()};s.append(b)})}
 let cutMode=false,cutAt=-1;
 function tocEl(l){const d=document.createElement('details');d.className='para toc';d.id='toc';d.open=tocOpen;let populated=false;d.ontoggle=()=>{tocOpen=d.open;if(d.open&&!populated)renderToc()};
-const mk=S.marks[l.id]||{};d.append(el('summary',null,'Inhaltsverzeichnis'+(l.title?' – '+l.title:'')+' · '+l.paras.length+' §'));
+const mk=S.marks[l.id]||{};d.append(el('summary',null,'Inhaltsverzeichnis'+(rubrumArchive&&l.title?' – '+l.title:'')+' · '+l.paras.length+' §'));
 const bar=el('div','tbar'),fi=el('input');fi.type='search';fi.placeholder='Im Inhaltsverzeichnis suchen …';
 const cb=el('button',cutMode?'on':null,'✂ Anfang festlegen');cb.title='Alles vor einem Paragrafen entfernen (z. B. eine Inhaltsübersicht aus dem PDF)';
 cb.onclick=()=>{cutMode=!cutMode;cutAt=-1;draw()};bar.append(fi);if(rubrumArchive)bar.append(cb);d.append(bar);
@@ -4879,7 +4963,7 @@ function rmHl(l,p,s,e,context=null){
   if(removed.length===old.length)return false;
   mm.hl=removed;lawUndo={law:l,key:p.key,hl:old,after:removed,start:s};deckLaw=null;save();
   if(context){context.refresh('Markierung entfernt.');return}
-  draw();const undo=$('#m .restore-mark');if(undo)undo.focus({preventScroll:true});
+  draw();if(!rubrumArchive)rb3MarkMessage('Markierung entfernt.');const undo=$('#m .restore-mark');if(undo)undo.focus({preventScroll:true});
 
 }
 function frag(box,t,a,hl,l,p,interactive,context){const b=a+t.length;let pos=a;
@@ -6287,6 +6371,9 @@ function layers(){
 function openDialog(id){const d=$(id);dialogFocus.set(d,document.activeElement);d.style.display='flex';layers();requestAnimationFrame(()=>{if(d.style.display==='flex')d.querySelector(id==='#md'?(mode==='add'?'#mn':mode==='restore'?'#xf':'#xa'):'#stx').focus()})}
 function closeDialog(id){const d=$(id);if(d.style.display!=='flex'||id==='#md'&&dataBusy)return;d.style.display='none';if(id==='#md')lawReadToken++;layers();const prev=dialogFocus.get(d);dialogFocus.delete(d);if(prev?.isConnected)prev.focus()}
 if(!rubrumArchive){
+  const help=el('a','rb3-import-source','Gesetzestexte bei Gesetze im Internet');
+  help.href='https://www.gesetze-im-internet.de/';help.target='_blank';help.rel='noopener noreferrer';
+  $('#mf').after(help);
   const legacyInput=$('#mf');legacyInput.accept='.xml,.zip,application/xml,text/xml,application/zip';
   const brand=$('#brand-home');brand.setAttribute('aria-label','Rubrum – Gesetze');
 }
@@ -6382,7 +6469,7 @@ phoneMenu.append(inkButton('Datensicherung',()=>{phoneMore.open=false;phoneSumma
 /* iPhone: Gesetzessuche dauerhaft in der Kopfzeile (iPad hat dort das Suchfeld). Dieselbe Suche wie „Gesetze durchsuchen“ in der Normleiste. */
 const phoneSearch=el('button');phoneSearch.id='phone-search';phoneSearch.type='button';phoneSearch.title='Gesetze durchsuchen';phoneSearch.setAttribute('aria-label','Gesetze durchsuchen');
 phoneSearch.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>';
-phoneSearch.onclick=()=>{if(!S.laws.length){if(!rubrumArchive)RB2.library();else openView('read');return}if(!rubrumArchive){RB2.palette({lawsOnly:true});return}inkLawPicker(null,ref=>requestAnimationFrame(()=>go(ref.law,ref.key)),document.body,'Suche nach einer Norm oder einem Begriff in deinen Gesetzen.','open')};
+phoneSearch.onclick=()=>{if(!rubrumArchive){RB2.palette({title:'Gesetze durchsuchen',lawsOnly:true});return}if(!S.laws.length){openView('read');return}inkLawPicker(null,ref=>requestAnimationFrame(()=>go(ref.law,ref.key)),document.body,'Suche nach einer Norm oder einem Begriff in deinen Gesetzen.','open')};
 $('#timer-nav').before(phoneSearch);
 $('#m').tabIndex=-1;
 function phoneNavState(){if(!isPhone())return;document.documentElement.dataset.phoneView=view;for(const [v,b] of Object.entries(phoneButtons)){if(v===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}const inside=phoneMenu.contains(phoneButtons[view]||null);phoneSummary.classList.toggle('phone-current',inside);phoneSummary.setAttribute('aria-label',inside?'Mehr, aktueller Bereich '+areaName(view):'Mehr')}
@@ -6541,7 +6628,11 @@ function wireLawPencil(root,para,context=null){
   root.onpointercancel=root.onlostpointercapture=e=>{
     if(lawGesture?.pointer===e.pointerId)cancelLawGesture();
   };
-  root.addEventListener('click',e=>{if(color()>=0&&(e.pointerType==='pen'||(e.pointerType==='touch'&&RubrumInput24.penUsed))){e.preventDefault();e.stopPropagation()}},true);
+  root.addEventListener('click',e=>{
+    if(color()<0)return;
+    const touchOnMark=e.pointerType==='touch'&&e.target.closest('mark[data-start]');
+    if(e.pointerType==='pen'||(e.pointerType==='touch'&&RubrumInput24.penUsed&&!touchOnMark)){e.preventDefault();e.stopPropagation()}
+  },true);
 }
 function undoLaw(l,context=null){
   const u=lawUndo;if(u?.law!==l)return;
@@ -6550,7 +6641,43 @@ function undoLaw(l,context=null){
   if(context){context.refresh('Gesetzesmarkierung rückgängig gemacht.');if(Number.isInteger(u.start))context.scroll.querySelector('mark[data-start="'+u.start+'"]')?.focus({preventScroll:true})}
   else{draw();if(normFocus===u.key||Number.isInteger(u.start))focusNorm(u.start,u.key)}
 }
+let rb3LastLawColor=0;
+function rb3MarkMessage(message){const out=document.getElementById('rb3-mark-feedback');if(out){out.textContent='';requestAnimationFrame(()=>{out.textContent=message});}}
+function rb3Pencil(){
+  const bar=el('div','law-pencil noprint rb3-pencil'),mode=el('button','rb3-mode'),choose=el('button','rb3-choose','⌄'),undo=el('button','rb3-undo','↶');
+  const group=el('div','rb3-palette');group.id='rb3-palette';group.hidden=true;group.setAttribute('role','group');group.setAttribute('aria-label','Markierfarben');
+  bar.setAttribute('role','group');bar.setAttribute('aria-label','Pencil-Werkzeuge');
+  choose.setAttribute('aria-label','Pencil-Farben ein- oder ausklappen');choose.title='Markierfarbe wählen';
+  choose.setAttribute('aria-controls',group.id);choose.setAttribute('aria-expanded','false');
+  undo.setAttribute('aria-label','Letzte Markierung rückgängig');undo.title='Letzte Markierung rückgängig';
+  const swatch=el('i','rb3-mode-color'),label=el('span');swatch.setAttribute('aria-hidden','true');mode.append(swatch,label);
+  const buttons=CN.map((_,i)=>{
+    const b=el('button','cb'),dot=el('i');b.setAttribute('aria-label',cl(i));b.title=cl(i);dot.style.background='var(--h'+i+')';b.append(dot);group.append(b);
+    b.onclick=()=>{setMode(i);open(false,true)};return b;
+  });
+  const open=(on,focus=false)=>{group.hidden=!on;choose.setAttribute('aria-expanded',String(on));if(focus)(on?buttons[rb3LastLawColor]:choose)?.focus({preventScroll:true})};
+  function render(){
+    const active=lawColor>=0;bar.dataset.active=String(active);mode.setAttribute('aria-pressed',String(active));label.textContent=active?'Pencil markieren · '+cl(lawColor):'Pencil markieren';mode.setAttribute('aria-label','Pencil markieren');
+    mode.title=active?'Zum Lesemodus wechseln':'Markiermodus einschalten';
+    if(active)swatch.style.background='var(--h'+lawColor+')';else swatch.style.removeProperty('background');
+    $('#m').classList.toggle('law-drawing',active);
+    undo.disabled=!window.RB2?.canUndoMark();
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===rb3LastLawColor)));
+  }
+  function setMode(color){
+    cancelLawGesture();lawColor=color;if(color>=0)rb3LastLawColor=color;getSelection()?.removeAllRanges();render();
+    rb3MarkMessage(color>=0?'Markiermodus: '+cl(color)+'. Mit dem Finger scrollen, mit dem Pencil markieren.':'Lesemodus');
+  }
+  mode.onclick=()=>{open(false);setMode(lawColor>=0?-1:rb3LastLawColor)};
+  choose.onclick=()=>open(group.hidden,group.hidden);
+  undo.onclick=()=>{window.RB2.undoMark();requestAnimationFrame(()=>{const b=$('#m .rb3-undo');(b&&!b.disabled?b:$('#m .rb3-mode'))?.focus({preventScroll:true})})};
+  bar.addEventListener('keydown',e=>{if(e.key==='Escape'&&!group.hidden){e.preventDefault();open(false,true)}});
+  bar.addEventListener('focusout',e=>{if(e.relatedTarget&&!bar.contains(e.relatedTarget))open(false)});
+  bar.append(mode,choose,undo,group);bar.rbClosePalette=()=>open(false);render();return bar;
+}
+document.addEventListener('pointerdown',e=>{const tools=$('#m .rb3-pencil');if(tools&&!tools.contains(e.target))tools.rbClosePalette?.()}, {capture:true,passive:true});
 function lawPencilBar(l){
+  if(!rubrumArchive)return rb3Pencil();
   const bar=el('div','law-pencil noprint'),toggle=el('button'),undo=el('button',null,'↶');bar.setAttribute('role','group');bar.setAttribute('aria-label','Pencil-Markierfarben für Gesetze');undo.title='Markierung rückgängig';undo.setAttribute('aria-label',undo.title);
   const palette=CN.map((_,i)=>{
     const b=el('button','cb');b.title=cl(i);b.setAttribute('aria-label',cl(i));b.style.background='var(--h'+i+')';
@@ -8583,6 +8710,7 @@ window.RB2=(()=>{
       }finally{closing=false}
     };
     d.addEventListener('cancel',e=>{if(d.rbDirtyCheck?.()){e.preventDefault();void d.close()}});
+    d.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing&&!e.defaultPrevented&&[...document.querySelectorAll('dialog[open]')].at(-1)===d){e.preventDefault();void d.close()}});
     d.setAttribute('aria-label',title);head.append(h,icon('close','Schließen',()=>d.close()));d.append(head);
     d.addEventListener('close',()=>{d.remove();if(opener?.isConnected)opener.focus({preventScroll:true})},{once:true});
     document.body.append(d);return d;
@@ -8799,12 +8927,12 @@ window.RB2=(()=>{
 
     if(searchDialog?.open){searchDialog.querySelector('input')?.focus();return}
     const d=searchDialog=dialog(options.title||'Suchen & öffnen',true),query=input(options.lawsOnly?'Gesetze durchsuchen':'Gesetze, Aufgaben und Befehle durchsuchen',options.query||'','search');
-    query.placeholder=options.lawsOnly?'Norm oder Begriff …':'§ 15 Abs. 1 EStG, Begriff, Aufgabe …';query.autocomplete='off';
+    query.placeholder=options.lawsOnly?'z. B. EStG § 15 oder Begriff':'§ 15 Abs. 1 EStG, Begriff, Aufgabe …';query.autocomplete='off';
     const filter=select('Gesetz filtern',[['','Alle Gesetze'],...S.laws.map(l=>[l.id,l.name])],options.law||'');
     const results=node('div','rb2-search-results'),status=node('p','mut'),top=node('div','rb2-search-top');let current=0,timer=0,rows=[];
     results.id='rb2-search-results';results.setAttribute('role','listbox');results.setAttribute('aria-label','Suchergebnisse');
     query.setAttribute('role','combobox');query.setAttribute('aria-controls',results.id);query.setAttribute('aria-expanded','true');query.setAttribute('aria-autocomplete','list');
-    status.setAttribute('role','status');top.append(query,filter);d.append(top,status,results);
+    status.setAttribute('role','status');status.setAttribute('aria-atomic','true');top.append(query,filter);const recovery=node('div','rb3-search-actions');d.append(top,status,recovery,results);
     const commands=[['Gesetz importieren',()=>modal('add')],['Gesetzesbibliothek',library],['Neue Aufgabe',()=>editTask(null)],['Aufgaben öffnen',()=>openView('tasks')],['Planer öffnen',()=>openView('week')],['PDF-Archiv',()=>openView('skr')],['Markierungen',()=>openView('sum')],['OneNote-Link festlegen',()=>configureLink(S,'oneNoteUrl','OneNote-Standardlink')],['Leseeinstellungen',readerSettings]];
     function add(label,sub,fn,kind='Norm',titleMatch=query.value.trim(),excerptMatch=query.value.trim()){
       const row=b('',()=>{d.close();if(query.value.trim()){const w=ws();w.searchHistory=[query.value.trim(),...w.searchHistory.filter(x=>x!==query.value.trim())].slice(0,15);changed()}fn()},'rb2-search-result');
@@ -8815,7 +8943,12 @@ window.RB2=(()=>{
     function active(){rows.forEach((r,i)=>r.setAttribute('aria-selected',String(i===current)));if(rows[current]){query.setAttribute('aria-activedescendant',rows[current].id);rows[current].scrollIntoView({block:'nearest'})}else query.removeAttribute('aria-activedescendant')}
     function render(){
       clearTimeout(timer);timer=0;current=0;rows=[];results.replaceChildren();const v=query.value.trim(),l=S.laws.find(x=>x.id===filter.value),hits=v?lawMatches(l||law(),v,l||null):l?l.paras.map(p=>({l,p})):[];
-      status.textContent=v?(hits.length+' Normtreffer'+(hits.some(h=>h.fuzzy)?' · ähnliche Schreibweise':'')):S.laws.length?'Zuletzt gelesen, Suchverlauf und Schnellaktionen':(rubrumArchive?'Importiere ein Gesetz oder lege deine erste Aufgabe an.':'Importiere ein Gesetz über die Bibliothek.');
+      status.textContent=v?(hits.length+' Normtreffer'+(hits.some(h=>h.fuzzy)?' · ähnliche Schreibweise':'')):S.laws.length?'Zuletzt gelesen und gesucht':'Noch kein Gesetz importiert.';
+      recovery.replaceChildren();
+      if(!rubrumArchive&&(!S.laws.length||v&&!hits.length)){
+        if(filter.value)recovery.append(b('Alle Gesetze durchsuchen',()=>{filter.value='';render();query.focus()}));
+        recovery.append(b('Gesetz importieren',()=>{d.close();modal('add')},S.laws.length?'':'p'));
+      }
       for(const hit of hits.slice(0,60)){
         const {l,p}=hit,source=sentenceDisplay(p.text);
         const match=!hit.citation&&v?searchPhrase(v).exec(source):null;
@@ -9056,10 +9189,12 @@ window.RB2=(()=>{
     const start=select('Startbereich',[['read','Zuletzt gelesene Norm'],['tasks','Aufgaben'],['week','Planer'],['home','Optionale Startseite']],w.startView||'read');
     const serif=input('Serifenschrift','','checkbox');serif.checked=!!w.reader.serif;
     const fonts=node('output',null,size.value+' px'),leading=node('output',null,line.value);
+    const scale=select('Textvergrößerung',[1,1.15,1.3,1.5,1.75,2].map(n=>[String(n),Math.round(n*100)+' %']),String(w.deviceUI?.textScale||1));
+    scale.onchange=()=>{(w.deviceUI??={}).textScale=Number(scale.value);changed();window.RubrumAdaptive24?.refresh()};
     const apply=()=>{w.reader.fontSize=+size.value;w.reader.lineHeight=+line.value;w.reader.serif=serif.checked;w.startView=start.value;fonts.textContent=size.value+' px';leading.textContent=Number(line.value).toFixed(2);applyReaderStyle();changed()};
     size.oninput=line.oninput=apply;serif.onchange=start.onchange=apply;
-    d.append(formField('Schriftgröße',size),fonts,formField('Zeilenabstand',line),leading,formField('Serifenschrift für Gesetzestext',serif),...(rubrumArchive?[formField('Beim Öffnen ohne Direktlink',start)]:[]),node('p','mut','Einstellungen und neue Arbeitsdaten sind Bestandteil des Rubrum-Exports. Bei einer lokal geöffneten HTML-Datei bleiben Daten an den Browser und Speicherort gebunden.'));
-    d.showModal();
+    d.append(formField('Schriftgröße',size),fonts,formField('Zeilenabstand',line),leading,formField('Serifenschrift für Gesetzestext',serif),...(rubrumArchive?[formField('Beim Öffnen ohne Direktlink',start)]:[formField('Textvergrößerung',scale)]),node('p','mut','Einstellungen und neue Arbeitsdaten sind Bestandteil des Rubrum-Exports. Bei einer lokal geöffneten HTML-Datei bleiben Daten an den Browser und Speicherort gebunden.'));
+    d.showModal();size.focus();
   }
   function applyReaderStyle(){
     const r=ws().reader,root=document.documentElement;root.style.setProperty('--rb2-law-size',(r.fontSize||18)+'px');root.style.setProperty('--rb2-law-leading',r.lineHeight||1.65);
@@ -9148,10 +9283,15 @@ window.RB2=(()=>{
     const lib=icon('library','Gesetzesbibliothek',library),search=icon('search','Gesetze durchsuchen',()=>palette({title:'Gesetze durchsuchen',lawsOnly:true})),split=icon('split','Zwei Vorschriften vergleichen',()=>palette({title:'Norm daneben öffnen',onPick:splitOpen}));
     const exam=icon('eye','Prüfungsmodus: persönliche Anmerkungen ausblenden',()=>{w.reader.exam=!w.reader.exam;changed();draw()});exam.setAttribute('aria-pressed',String(!!w.reader.exam));
     if(rubrumArchive)bar.append(lib,search,back,next,split,icon('settings','Leseeinstellungen',readerSettings),exam);
-    else bar.append(lib,split);
+    else{
+      bar.classList.add('rb3-reading-toolbar');bar.append(lib);
+      const n=host.parentElement?.querySelector('.norm-nav')||$('#m>.norm-nav');if(n)bar.append(n);
+      bar.append(split);
+    }
     const menu=readerActions(),extra=menu.panel;
-    if(markReturn)(rubrumArchive?extra:bar).append(b('Zurück zu Markierungen',()=>openView('sum'),'rb-focus-mark-return'));
+    if(markReturn)(rubrumArchive?extra:host).append(b('Zurück zu Markierungen',()=>openView('sum'),'rb-focus-mark-return'));
     if(lastLawSearch)extra.append(b('Zurück zu Suchergebnissen',()=>palette(lastLawSearch)));
+    if(!rubrumArchive)extra.append(b('Gesetzesübersicht öffnen',()=>{const toc=$('#toc');if(toc){toc.open=true;toc.scrollIntoView({block:'start'});toc.querySelector('summary')?.focus({preventScroll:true})}}));
     extra.append(b('In diesem Gesetz suchen',()=>palette({title:'In diesem Gesetz suchen',law:r.law,lawsOnly:true})),b('Zurück zur Fundstelle',()=>historyMove(-1)),b('Nächste Fundstelle im Verlauf',()=>historyMove(1)),b('Leseeinstellungen',readerSettings),b(w.reader.exam?'Prüfungsmodus beenden':'Prüfungsmodus',()=>{w.reader.exam=!w.reader.exam;changed();draw()}),
       b('Markierung rückgängig',()=>travelMark(markUndo,markRedo)),b('Markierung wiederholen',()=>travelMark(markRedo,markUndo)),b('Markierungskategorien',categoriesEditor));
     if(rubrumArchive)extra.append(b('Aufgabe zu dieser Norm',()=>editTask(null,r)));
@@ -9321,6 +9461,7 @@ window.RB2=(()=>{
     if(JSON.stringify(old)!==JSON.stringify(now)){
       markUndo.push({law:l.id,key,before:old,after:now});if(markUndo.length>40)markUndo.shift();markRedo.length=0;changed();
       const tools=$('.rb2-marker-extra');if(tools){tools.children[0].disabled=!markUndo.length;tools.children[1].disabled=!markRedo.length}
+      const undo=$('#m .rb3-undo');if(undo)undo.disabled=!markUndo.length;
     }
   }
   const originalApply=applyHl,originalRemove=rmHl;
@@ -9330,7 +9471,7 @@ window.RB2=(()=>{
     const item=from.pop();if(!item)return;const l=S.laws.find(l=>l.id===item.law);if(!l)return;
     const expected=from===markUndo?item.after:item.before,actual=snapshotMark(l,item.key);
     if(JSON.stringify(actual)!==JSON.stringify(expected)){from.push(item);toast('Diese Markierung wurde inzwischen geändert. Keine Daten überschrieben.');return}
-    const value=from===markUndo?item.before:item.after;(S.marks[item.law]??={})[item.key]=JSON.parse(JSON.stringify(value));to.push(item);changed();draw();
+    const value=from===markUndo?item.before:item.after;(S.marks[item.law]??={})[item.key]=JSON.parse(JSON.stringify(value));to.push(item);changed();draw();if(!rubrumArchive)rb3MarkMessage(from===markUndo?'Änderung rückgängig gemacht.':'Änderung wiederholt.');
   }
   function editMark(l,p,start,end,color,context){
     if(document.querySelector('dialog[open]'))return;
@@ -9807,7 +9948,7 @@ window.RB2=(()=>{
     const r=currentRef();if(!r)return;
     const w=ws();rememberRef(r);renderedRef={...r};
     const head=node('div','rb2-reader-head');
-    head.setAttribute('aria-label','Dokument-Tabs und Lesewerkzeuge');
+    head.setAttribute('role','group');head.setAttribute('aria-label',rubrumArchive?'Dokument-Tabs und Lesewerkzeuge':'Werkzeuge für diese Vorschrift');
     if(rubrumArchive)readerTabs(head,r);readerToolbar(head,r);
     const area=m.querySelector(':scope > h1');if(area)area.after(head);else m.prepend(head);
     const papers=$$(':scope > .rb-law-paper',m),paper=papers[0];
@@ -9846,14 +9987,19 @@ window.RB2=(()=>{
     const tools=node('div','rb2-actions');
     tools.append(b('Übersicht kopieren',()=>copy(S.laws.map(sumText).join('\n'))),b('Als Datei',()=>download(new Blob([S.laws.map(sumText).join('\n')],{type:'text/markdown'}),'rubrum-markierungen.md')),b('Drucken',()=>print()),b('Kategorien',categoriesEditor));head.append(tools);
     const lawFilter=select('Markierungen nach Gesetz filtern',[['','Alle Gesetze'],...S.laws.map(l=>[l.id,l.name])],filters.law),norm=input('Markierungen nach Vorschrift filtern',filters.norm,'search'),color=select('Markierungskategorie filtern',[['','Alle Kategorien'],...CN.map((_,i)=>[String(i),cl(i)])],filters.color),date=input('Markierungen ab Datum',filters.from,'date'),bar=node('div','rb2-task-controls'),list=node('div','rb2-marks-list');
-    norm.placeholder='§ / Art. …';
+    norm.placeholder='§ / Art. …';let options;const resultCount=node('p','mut rb3-mark-count');resultCount.setAttribute('role','status');resultCount.setAttribute('aria-atomic','true');
     if(rubrumArchive)bar.append(lawFilter,norm,color,formField('Erstellt ab (nur bekannte Daten)',date));
     else{
-      const options=node('details','rb-focus-mark-options');
-      options.append(node('summary',null,'Filter & Export'),lawFilter,norm,color,tools);
+      options=node('details','rb-focus-mark-options');
+      options.open=!!filters.expanded;
+      options.ontoggle=()=>{if(options.isConnected)filters.expanded=options.open};
+      const controls=node('div','rb3-filter-grid');
+      controls.append(formField('Gesetz',lawFilter),formField('Vorschrift',norm),formField('Farbe',color),b('Filter zurücksetzen',()=>{filters.law=filters.norm=filters.color=filters.from='';lawFilter.value=norm.value=color.value=date.value='';render();lawFilter.focus()}));
+      const exportMenu=node('details','rb3-export');exportMenu.append(node('summary',null,'Export & Kategorien'),tools);
+      options.append(node('summary',null,'Filter'),controls,exportMenu);
       head.replaceChildren(head.firstElementChild,options);
     }
-    m.replaceChildren(head,bar,list);
+    m.replaceChildren(head,bar,resultCount,list);
     function render(){
       list.replaceChildren();let count=0;
       for(const l of S.laws){
@@ -9863,7 +10009,10 @@ window.RB2=(()=>{
           if(filters.norm&&!fold(p.key).includes(fold(filters.norm)))continue;
           const hs=mark.hl.filter(h=>(filters.color===''||String(h[2]||0)===filters.color)&&(!filters.from||(mark.created?.[h.join(':')]||'').slice(0,10)>=filters.from));
           if((filters.color!==''||filters.from)&&!hs.length)continue;
-          const box=node('article','para rb2-mark-entry'),open=b(l.name+' · '+p.key,()=>openRef({law:l.id,key:p.key}),'rb2-task-title');
+          const box=node('article','para rb2-mark-entry'),open=b(l.name+' · '+p.key,()=>{
+            markReturn={law:l.id,key:p.key,start:null,y:scrollY};openRef({law:l.id,key:p.key})
+          },'rb2-task-title');
+          open.dataset.markRef=JSON.stringify([l.id,p.key,null]);
           box.append(open);if(rubrumArchive||mark.star)box.append(node('small','mut',rubrumArchive?(mark.star?' · Gemerkt':'')+' · '+ST[mark.st||0]:'Gemerkt'));
           for(const h of hs){
             const row=node('div','rb2-mark-quote'),at=mark.created?.[h.join(':')];
@@ -9881,14 +10030,23 @@ window.RB2=(()=>{
         }
         if(l.markReview?.length)list.append(lawIssues(l));
       }
-      if(count)list.prepend(node('p','mut',count+(count===1?' markierte Textstelle':' markierte Textstellen')));
-      if(!list.querySelector('article,details'))list.append(node('p','mut','Keine passenden Markierungen oder Notizen.'));
+      const activeFilters=[filters.law,filters.norm,filters.color].filter(Boolean).length;
+      if(options)options.querySelector('summary').textContent=activeFilters?'Filter · '+activeFilters+' aktiv':'Filter';
+      const hasEntries=!!list.querySelector('article,details');
+      resultCount.textContent=hasEntries?count+(count===1?' markierte Textstelle':' markierte Textstellen'):'';
+      if(!hasEntries){
+        const empty=node('section','para rb3-empty');
+        empty.append(node('h2',null,activeFilters?'Keine Treffer für diese Filter':'Noch keine Markierungen'),node('p','mut',activeFilters?'Setze einen Filter zurück, um mehr Fundstellen zu sehen.':'Markiere eine Textstelle in einem Gesetz. Hier findest du sie später wieder.'));
+        empty.append(b(activeFilters?'Filter zurücksetzen':'Zu den Gesetzen',()=>{
+          if(activeFilters){filters.law=filters.norm=filters.color=filters.from='';lawFilter.value=norm.value=color.value=date.value='';render();options?.querySelector('summary')?.focus()}else openView('read');
+        },'p'));list.append(empty);
+      }
     }
     lawFilter.onchange=()=>{filters.law=lawFilter.value;render()};color.onchange=()=>{filters.color=color.value;render()};date.onchange=()=>{filters.from=date.value;render()};norm.oninput=()=>{filters.norm=norm.value;render()};render();
     if(markReturn){
       const target=markReturn;markReturn=null;
       const button=[...list.querySelectorAll('[data-mark-ref]')].find(el=>el.dataset.markRef===JSON.stringify([target.law,target.key,target.start]));
-      if(button)requestAnimationFrame(()=>{if(button.isConnected){scrollTo(0,target.y);button.focus({preventScroll:true})}});
+      if(button)requestAnimationFrame(()=>{if(button.isConnected){scrollTo(0,target.y);if(button.getBoundingClientRect().top<80||button.getBoundingClientRect().bottom>innerHeight)button.scrollIntoView({block:'center'});button.focus({preventScroll:true})}});
     }
   }
   function subjectLinksPanel(m){
@@ -9922,6 +10080,7 @@ window.RB2=(()=>{
 
   // Public hooks; deterministic calculation is exposed for repeatable, offline regression tests.
   const api={
+    canUndoMark:()=>markUndo.length>0,undoMark:()=>travelMark(markUndo,markRedo),
     layoutSnapshot:()=>{
       if(view!=='read')return null;
       const primary=$('#rb2-primary-scroll'),paper=primary?.querySelector('.rb-law-paper')||$('#m > .rb-law-paper'),
@@ -10455,7 +10614,7 @@ bootRubrum();
  function place(){
   const active=document.activeElement,inside=nav.contains(active),kind=mq.matches?'regular':'compact';
   document.querySelector('.rb23-reader-menu')?.rbClose?.();
-  if(!rubrumArchive){if(nav.parentElement!==header)header.append(nav)}
+  if(!rubrumArchive){if(nav.parentElement!==header)header.insertBefore(nav,document.getElementById('phone-search'))}
   else if(mq.matches){if(nav.parentElement!==rail)rail.insertBefore(nav,railExtra)}
   else if(nav.parentElement!==document.body)header.after(nav);
   root.dataset.rb24Layout=kind;root.dataset.rb23Navigation=!rubrumArchive?'header':mq.matches?'sidebar':'bottom';

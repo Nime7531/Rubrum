@@ -26,6 +26,12 @@ def check_size(page, width):
     assert not page.locator('#timer-nav').is_visible()
     assert not page.locator('#q').is_visible()
     assert page.locator('#rb-primary-nav button').all_inner_texts() == ['Gesetze', 'Markierungen']
+    assert page.evaluate("document.querySelector('#rb-primary-nav').compareDocumentPosition(document.querySelector('#phone-search'))&Node.DOCUMENT_POSITION_FOLLOWING") == 4
+    if page.locator('.rb3-mode').count():
+        for selector in ('.rb3-mode', '.rb3-choose', '.rb3-undo'):
+            box = page.locator(selector).bounding_box()
+            assert box and min(box['width'],box['height'])>=44,(selector,box)
+
 
 
 def layout_and_marks(browser, url, width, dark, unavailable=None):
@@ -35,7 +41,10 @@ def layout_and_marks(browser, url, width, dark, unavailable=None):
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(url + '#start')
-    page.get_by_role('button', name='Gesetz importieren', exact=True).click()
+    page.locator('#phone-search').click()
+    assert page.locator('dialog[open] [role=status]').inner_text()=='Noch kein Gesetz importiert.'
+    page.locator('dialog[open]').get_by_role('button', name='Gesetz importieren', exact=True).click()
+    assert page.get_by_role('link', name='Gesetzestexte bei Gesetze im Internet').is_visible()
     page.locator('#mn').fill('EStG')
     page.locator('#mx').fill(LAW)
     page.locator('#mo').click()
@@ -66,15 +75,16 @@ def layout_and_marks(browser, url, width, dark, unavailable=None):
     page.locator('#hb button[aria-label="Gelb"]').click()
     page.locator('.rb-law-paper mark').first.wait_for()
     page.locator('#rb-primary-nav [data-section=sum]').click()
-    page.locator('.rb-focus-mark-options summary').click()
+    page.locator('.rb-focus-mark-options > summary').click()
     page.locator('.rb-focus-mark-options select[aria-label="Markierungskategorie filtern"]').select_option('0')
-    page.locator('[data-mark-ref]').first.click()
+    page.locator('.rb2-mark-quote [data-mark-ref]').first.click()
     page.locator('.rb-law-paper mark').first.wait_for()
     assert 'stelle=' in page.url
     page.get_by_role('button', name='Zurück zu Markierungen', exact=True).click()
+    assert page.locator('.rb-focus-mark-options').evaluate('(e)=>e.open')
     assert page.locator('.rb-focus-mark-options select[aria-label="Markierungskategorie filtern"]').input_value() == '0'
-    assert page.locator('[data-mark-ref]').first.count() == 1
-    page.locator('[data-mark-ref]').first.click()
+    assert page.locator('.rb2-mark-quote [data-mark-ref]').first.count() == 1
+    page.locator('.rb2-mark-quote [data-mark-ref]').first.click()
     deep = page.url
     page.evaluate("""async() => {await navigator.serviceWorker.ready;await new Promise(r=> navigator.serviceWorker.controller?r():navigator.serviceWorker.addEventListener('controllerchange',r,{once:true}))}""")
     if unavailable is None:
@@ -107,8 +117,13 @@ def pencil_and_archive(browser, url):
     page.goto(url+'#start')
     page.locator('.rb-law-paper').first.wait_for()
     assert page.evaluate("S.marks.estg['§ 1'].note")=='Bestehende Gesetzesnotiz'
+    assert page.locator('.rb3-mode').get_attribute('aria-pressed') == 'false'
     page.get_by_role('button',name='Pencil-Farben ein- oder ausklappen').click()
     page.locator('.law-pencil button[aria-label="Grün"]').click()
+    assert page.locator('.rb3-mode').get_attribute('aria-pressed') == 'true'
+    assert page.locator('.rb3-mode').inner_text() == 'Pencil markieren · Grün'
+    assert not page.locator('#rb3-palette').is_visible()
+
     page.evaluate('scrollTo(0,480)')
     page.wait_for_timeout(200)
     point=page.evaluate("""() => {for(let y=230;y<innerHeight-100;y+=6){for(const x of [38,55,72]){if(document.elementFromPoint(x,y)?.closest('#m .txt'))return [x,y]}}}""")
@@ -121,6 +136,18 @@ def pencil_and_archive(browser, url):
     for dx in range(10,110,10):pen('mouseMoved',x+dx)
     pen('mouseReleased', x+110)
     page.wait_for_timeout(300)
+    assert page.evaluate("S.marks.estg['§ 1'].hl.length")==1
+    assert page.locator('#rb3-mark-feedback').text_content() == 'Markierung gesetzt: Grün'
+    assert page.locator('.rb3-undo').is_enabled()
+    page.locator('.rb3-undo').click()
+    assert page.evaluate("S.marks.estg['§ 1'].hl.length")==0
+    page.evaluate('scrollTo(0,480)')
+    page.wait_for_timeout(160)
+    point=page.evaluate("() => {for(let y=230;y<innerHeight-100;y+=6)if(document.elementFromPoint(55,y)?.closest('#m .txt'))return [55,y]}")
+    x,y=point
+    pen('mousePressed',x)
+    for dx in range(10,110,10):pen('mouseMoved',x+dx)
+    pen('mouseReleased', x+110)
     assert page.evaluate("S.marks.estg['§ 1'].hl.length")==1
     y_before=page.evaluate('scrollY')
     cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':140,'y':620,'id':1}]})

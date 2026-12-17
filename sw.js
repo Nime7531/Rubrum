@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'rubrum-offline:' + scope.pathname + ':';
-const cacheName = cachePrefix + '22';
+const cacheName = cachePrefix + '23';
 const home = new URL('./', scope).href;
 const archive = new URL('archiv.html', scope).href;
 const manifest = new URL('manifest.webmanifest', scope).href;
