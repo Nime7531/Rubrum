@@ -1,7 +1,8 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'rubrum-offline:' + scope.pathname + ':';
-const cacheName = cachePrefix + '21';
+const cacheName = cachePrefix + '22';
 const home = new URL('./', scope).href;
+const archive = new URL('archiv.html', scope).href;
 const manifest = new URL('manifest.webmanifest', scope).href;
 const syncPath = new URL('api/rubrum-snapshot', scope).href;
 
@@ -22,13 +23,13 @@ self.addEventListener('activate', event => {
   })());
 });
 
-async function loadApp(request) {
+async function loadApp(request, cacheKey = home) {
   const cache = await caches.open(cacheName);
-  const cached = await cache.match(home);
+  const cached = await cache.match(cacheKey);
   try {
     const response = await fetch(request, { signal: AbortSignal.timeout(5000) });
     if (response.ok && !response.redirected && response.headers.get('content-type')?.includes('text/html')) {
-      try { await cache.put(home, response.clone()); } catch { /* The existing offline copy may still be available. */ }
+      try { await cache.put(cacheKey, response.clone()); } catch { /* The existing offline copy may still be available. */ }
       return response;
     }
     return cached ?? response;
@@ -84,6 +85,8 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate' &&
       (url.pathname === scope.pathname || url.pathname === new URL('index.html', scope).pathname)) {
     event.respondWith(loadApp(request));
+  } else if (url.pathname === new URL(archive).pathname && !url.search) {
+    event.respondWith(loadApp(request, archive));
   } else if (request.url === manifest) {
     event.respondWith(caches.open(cacheName).then(async cache => (await cache.match(manifest)) ?? fetch(request)));
   }
