@@ -47,8 +47,8 @@ def fixture(page, url):
 
 def theme(page, name):
     page.locator('#gear').click()
-    page.get_by_label('Farbschema').select_option(name)
-    page.locator('#st #sx').click() if page.locator('#st #sx').count() else page.locator('#st .sh button').first.click()
+    page.get_by_role('radio', name={'hell':'Hell','dunkel':'Dunkel'}[name],exact=True).check()
+    page.locator('#stx').click()
     page.wait_for_function("(theme) => document.documentElement.dataset.theme === theme", arg=name)
 
 def contrast(page):
@@ -89,7 +89,7 @@ def inspect(browser, url, screens):
     if screens:
         page.screenshot(path=screens/'04-Rubrum-1440-Hell.png', animations='disabled')
     page.set_viewport_size({'width':320,'height':820})
-    for name in ['hell','dunkel','mittel']:
+    for name in ['hell','dunkel']:
         theme(page, name)
         colors = contrast(page)
         if screens and name=='dunkel':
@@ -105,7 +105,7 @@ def inspect(browser, url, screens):
         page.keyboard.press('Escape')
         page.wait_for_function("document.activeElement.id==='phone-search'")
     page.locator('#gear').click()
-    page.get_by_role('checkbox', name='Kopfleiste deckend anzeigen').check()
+    page.get_by_role('switch', name='Kopfleiste deckend anzeigen').check()
     page.wait_for_function("document.documentElement.dataset.rb22Material==='solid'")
     page.get_by_role('button',name='Leseeinstellungen',exact=True).click()
     page.get_by_label('Textvergrößerung').select_option('2')
@@ -127,7 +127,7 @@ def upgrade(browser, base):
     context = browser.new_context(viewport={'width':320,'height':820}, has_touch=True, is_mobile=True)
     page=context.new_page()
     fixture(page, url)
-    page.evaluate("""async() => {S.marks[S.laws[0].id]={'§ 15':{star:true,hl:[],note:'Test vor Upgrade'}};save();flushSave();await stateWrites;await navigator.serviceWorker.ready}""")
+    page.evaluate("""async() => {S.marks[S.laws[0].id]={'§ 15':{star:true,hl:[[5,17,4]],note:'Test vor Upgrade'}};save();flushSave();await stateWrites;await navigator.serviceWorker.ready}""")
     page.wait_for_function("navigator.serviceWorker.controller")
     page.goto(url+'archiv.html#skripte')
     page.wait_for_function("navigator.serviceWorker.controller")
@@ -135,7 +135,7 @@ def upgrade(browser, base):
     roots[0] = ROOT
     page.goto(url+'#start')
     page.evaluate("async()=>{const registration=await navigator.serviceWorker.ready;await registration.update()}")
-    page.wait_for_function("async()=>(await caches.keys()).some(k=>k.endsWith(':24')) && !(await caches.keys()).some(k=>k.endsWith(':23'))")
+    page.wait_for_function("async()=>(await caches.keys()).some(k=>k.endsWith(':25')) && !(await caches.keys()).some(k=>k.endsWith(':24'))")
     # Cache cleanup may finish before the new worker claims the page.
     page.wait_for_function("async()=>{const r=await navigator.serviceWorker.ready;return r.active===navigator.serviceWorker.controller && r.active.state==='activated'}")
     page.reload()
@@ -144,12 +144,16 @@ def upgrade(browser, base):
     page.reload()
     page.wait_for_function("document.querySelector('.rb-law-paper')")
     assert page.evaluate("S.marks[S.laws[0].id]['§ 15'].note")=='Test vor Upgrade'
+    assert page.evaluate("S.marks[S.laws[0].id]['§ 15'].hl[0].slice(0,3)") == [5,17,4]
+    mark = page.locator('.rb-law-paper mark.h4').first
+    mark.wait_for()
+    assert mark.evaluate('(e)=>getComputedStyle(e).backgroundColor').startswith('rgba(191, 90, 242,')
     page.wait_for_function("getComputedStyle(document.documentElement).getPropertyValue('--rd-hit').trim()==='44px'")
     page.goto(url+'archiv.html#skripte')
     page.get_by_role('heading',name='Skripte',exact=True).wait_for()
     context.close()
     s.shutdown()
-    print('PASS: offline law data, CSS and previously cached archive survive 23 → 24')
+    print('PASS: offline law data, CSS and previously cached archive survive 24 → 25')
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser()

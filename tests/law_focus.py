@@ -26,9 +26,12 @@ def check_size(page, width):
     assert not page.locator('#timer-nav').is_visible()
     assert not page.locator('#q').is_visible()
     assert page.locator('#rb-primary-nav button').all_inner_texts() == ['Gesetze', 'Markierungen']
-    assert page.evaluate("document.querySelector('#rb-primary-nav').compareDocumentPosition(document.querySelector('#phone-search'))&Node.DOCUMENT_POSITION_FOLLOWING") == 4
+    assert page.locator('#rb-primary-nav').evaluate("(e)=>getComputedStyle(e).position") == ('fixed' if width <= 600 else 'static')
+    nav=page.locator('#rb-primary-nav').bounding_box()
+    assert nav['x']>=0 and nav['x']+nav['width']<=width+1, nav
     if page.locator('.rb3-mode').count():
-        for selector in ('.rb3-mode', '.rb3-choose', '.rb3-undo'):
+        active=page.locator('.rb3-mode').get_attribute('aria-pressed') == 'true'
+        for selector in ('.rb3-mode', '.rb3-choose', '.rb3-undo') if active else ('.rb3-mode',):
             box = page.locator(selector).bounding_box()
             assert box and min(box['width'],box['height'])>=44,(selector,box)
 
@@ -131,6 +134,9 @@ def pencil_and_archive(browser, url):
     page.locator('.rb-law-paper').first.wait_for()
     assert page.evaluate("S.marks.estg['§ 1'].note")=='Bestehende Gesetzesnotiz'
     assert page.locator('.rb3-mode').get_attribute('aria-pressed') == 'false'
+    assert not page.locator('.rb3-pencil').is_visible()
+    page.locator('.rb3-mode').click()
+    assert page.locator('.rb3-pencil').is_visible()
     page.get_by_role('button',name='Pencil-Farben ein- oder ausklappen').click()
     page.locator('.law-pencil button[aria-label="Grün"]').click()
     assert page.locator('.rb3-mode').get_attribute('aria-pressed') == 'true'
@@ -202,7 +208,7 @@ def main():
     url=args.url or f'http://127.0.0.1:{server.server_port}/'
     with sync_playwright() as pw:
         browser=pw.webkit.launch() if args.webkit else pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'),args=['--no-sandbox','--disable-dev-shm-usage'])
-        for width,dark in [(320,False),(375,True),(810,False)]:
+        for width,dark in [(280,False),(320,False),(375,True),(810,False)]:
             layout_and_marks(browser,url,width,dark,unavailable if args.webkit and not args.url else None)
             print(f'PASS: {width}px, search, tracking, mark filter, offline')
         if not args.webkit:

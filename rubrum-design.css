@@ -1,171 +1,394 @@
-/* Rubrum · Papier & Bordeaux. Screen-only; archive and print keep their own styles. */
+/* Rubrum Liquid Glass. Slim application only; archiv.html and print are untouched. */
 @media screen {
-:root.rubrum-law-focus {
-  --bg:#f4efe9;--pane:#eee7de;--card:#fffdf9;--fg:#272128;--mut:#635761;--bd:#dacfc6;
-  --ac:#7c2845;--acf:#fff;--lk:#77243e;--rb-field:#f8f2ed;--rb-control-edge:#8b7781;
-  --rb-focus:#7c2845;--rb-selection:#f1dfe5;--rb-selection-edge:#7c2845;
-  --rb22-control:#eee7e2;--rb22-hover:#e7dcd5;--rb22-rgb:255 252 249;
-  --rd-ink-accent:#71243f;--rd-chrome:#fcf8f3;--rd-chrome-rgb:252 248 243;
-  --rd-shadow:0 6px 24px rgb(52 27 38 / .10);
-  --rd-space-1:.25rem;--rd-space-2:.5rem;--rd-space-3:.75rem;--rd-space-4:1rem;
-  --rd-control-radius:.625rem;--rd-panel-radius:1rem;--rd-sheet-radius:1.25rem;
-  --rd-hit:44px;--rd-caption:.8125rem;--rd-label:.875rem;--rd-title:1.25rem;
-  --rd-motion:160ms;--rd-ease:cubic-bezier(.2,.8,.2,1);
-  --rd-system:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --rd-serif:ui-serif,Georgia,serif;
+/* Tokens: the stored theme IDs remain hell/dunkel/system (legacy mittel renders dark). */
+:root.rubrum-law-focus, :root.rubrum-law-focus[data-theme=dunkel] {
+  --bg:#161412;--surface:#1e1b18;--surface-2:#27231f;--text:#ede6da;--text-muted:#a59c8f;--text-faint:#756d62;
+  --accent:#e2693a;--on-accent:#161412;--accent-tint:rgb(226 105 58 / .18);--accent-ink:#ff9c77;
+  --hl-yellow:rgb(255 214 10 / .35);--hl-green:rgb(48 209 88 / .35);--hl-red:rgb(255 69 58 / .35);
+  --hl-blue:rgb(10 132 255 / .35);--hl-violet:rgb(191 90 242 / .35);
+  --hl-yellow-solid:#ffd60a;--hl-green-solid:#30d158;--hl-red-solid:#ff453a;--hl-blue-solid:#0a84ff;--hl-violet-solid:#bf5af2;
+  --glass-fill:rgb(255 237 220 / .07);--glass-fill-hover:rgb(255 237 220 / .11);
+  --glass-gradient:linear-gradient(135deg,rgb(255 240 225 / .14),rgb(255 240 225 / .03) 55%,rgb(255 240 225 / .06));
+  --glass-edge-top:rgb(255 244 232 / .35);--glass-edge-soft:rgb(255 244 232 / .10);
+  --glass-rim-start:rgb(255 244 232 / .50);--glass-rim-end:rgb(255 244 232 / .18);
+  --glass-shadow:0 8px 32px rgb(0 0 0 / .35),0 2px 6px rgb(0 0 0 / .25);
+  --glass-solid:rgb(39 35 31 / .94);--glass-base:rgb(22 20 18 / .93);
+  --glass-overlay:rgb(0 0 0 / .35);--glow-color:rgb(226 105 58 / .10);
+  --line:rgb(237 230 218 / .15);--control-edge:#968878;--focus-companion:#161412;
+  --swatch-rim:rgb(255 255 255 / .25);--glass-specular:rgb(255 255 255 / .05);
+  --r-s:10px;--r-m:14px;--r-l:22px;--r-pill:999px;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;
+  --f1:.75rem;--f2:.875rem;--f3:1rem;--f4:1.125rem;--f5:1.5rem;--f6:2rem;
+  --rd-hit:44px;--reading-width:700px;--law-leading:1.65;
+  --time-control:150ms;--time-pop:250ms;--time-sheet:400ms;--ease:cubic-bezier(.2,.8,.2,1);
+  --system:-apple-system,"SF Pro Text",system-ui,sans-serif;
+  --pane:var(--surface-2);--card:var(--surface);--fg:var(--text);--mut:var(--text-muted);
+  --bd:var(--line);--ac:var(--accent);--acf:var(--on-accent);--lk:var(--accent-ink);
+  --rb-field:var(--surface-2);--rb-control-edge:var(--control-edge);--rb-focus:var(--accent);
+  --rb-selection:var(--accent-tint);--rb-selection-edge:var(--accent);
+  --rb22-control:var(--surface-2);--rb22-hover:var(--glass-fill-hover);--rb22-overlay:var(--glass-overlay);
+  --h0:var(--hl-yellow-solid);--h1:var(--hl-green-solid);--h2:var(--hl-red-solid);--h3:var(--hl-blue-solid);--h4:var(--hl-violet-solid);
+  --hl:var(--h0);--rb2-law-leading:var(--law-leading);--glass-depth:20px;--glass-filter:blur(var(--glass-depth)) saturate(180%) brightness(1.05);
+  color-scheme:dark;
 }
-:root.rubrum-law-focus[data-theme=dunkel] {
-  --bg:#19151a;--pane:#211a22;--card:#241e25;--fg:#f8eff5;--mut:#cdbdc9;--bd:#4a3b46;
-  --ac:#f3b4cd;--acf:#37152a;--lk:#fac2da;--rb-field:#322733;--rb-control-edge:#9f8597;
-  --rb-focus:#ffc4e0;--rb-selection:#482d40;--rb-selection-edge:#f3b4cd;
-  --rb22-control:#342933;--rb22-hover:#483646;--rb22-rgb:44 34 44;
-  --rd-ink-accent:#ffc4df;--rd-chrome:#271e28;--rd-chrome-rgb:39 30 40;
-  --rd-shadow:0 6px 24px rgb(0 0 0 / .26);
+:root.rubrum-law-focus[data-theme=hell] {
+  --bg:#f6f0e4;--surface:#fffbf2;--surface-2:#efe7d8;--text:#1f1b16;--text-muted:#6e655a;--text-faint:#9a9084;
+  --accent:#c4501f;--on-accent:#fffbf2;--accent-tint:rgb(196 80 31 / .14);--accent-ink:#b9481c;
+  --hl-yellow:rgb(255 204 0 / .40);--hl-green:rgb(52 199 89 / .40);--hl-red:rgb(255 59 48 / .40);
+  --hl-blue:rgb(0 122 255 / .40);--hl-violet:rgb(175 82 222 / .40);
+  --hl-yellow-solid:#fc0;--hl-green-solid:#34c759;--hl-red-solid:#ff3b30;--hl-blue-solid:#007aff;--hl-violet-solid:#af52de;
+  --glass-fill:rgb(255 251 242 / .55);--glass-fill-hover:rgb(255 251 242 / .70);
+  --glass-gradient:linear-gradient(135deg,rgb(255 255 255 / .70),rgb(255 255 255 / .20) 55%,rgb(255 255 255 / .35));
+  --glass-edge-top:rgb(255 255 255 / .90);--glass-edge-soft:rgb(31 27 22 / .06);
+  --glass-rim-start:rgb(255 255 255 / .95);--glass-rim-end:rgb(31 27 22 / .10);
+  --glass-shadow:0 8px 32px rgb(60 40 20 / .14),0 2px 6px rgb(60 40 20 / .10);
+  --glass-solid:rgb(255 251 242 / .96);--glass-base:rgb(246 240 228 / .73);
+  --glass-overlay:rgb(31 27 22 / .20);--glow-color:rgb(196 80 31 / .10);
+  --line:rgb(31 27 22 / .14);--control-edge:#817363;--focus-companion:#fffbf2;
+  --swatch-rim:rgb(0 0 0 / .12);
+  color-scheme:light;
 }
-:root.rubrum-law-focus[data-theme=mittel] {
-  --bg:#141b28;--pane:#1b2433;--card:#202c3d;--fg:#f3f4f8;--mut:#bbc6d7;--bd:#3b4a60;
-  --ac:#efbbd2;--acf:#301824;--lk:#f4c5da;--rb-field:#28364a;--rb-control-edge:#8999b2;
-  --rb-focus:#efbbd2;--rb-selection:#42364d;--rb-selection-edge:#efbbd2;
-  --rb22-control:#303f54;--rb22-hover:#3b4c65;--rb22-rgb:30 40 56;
-  --rd-ink-accent:#ffcee3;--rd-chrome:#202c3d;--rd-chrome-rgb:32 44 61;
-  --rd-shadow:0 6px 24px rgb(0 0 0 / .23);
+/* Basis & background. No optical treatment on documents or lists. */
+html.rubrum-law-focus body {
+  font-family:var(--system);background:var(--bg);color:var(--text);isolation:isolate;
 }
-html.rubrum-law-focus body {font-family:var(--rd-system);background:var(--bg)}
-html.rubrum-law-focus body::before {display:none!important}
+html.rubrum-law-focus body::before {
+  content:"";display:block!important;position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse 32vw 34vw at 8% 2%,var(--glow-color),transparent),
+             radial-gradient(ellipse 24vw 25vw at 92% 91%,var(--glow-color),transparent);
+}
+.rb-glass-svg {position:absolute;width:0;height:0;pointer-events:none}
 html.rubrum-law-focus body #app>aside#sb:empty {display:none!important}
-html.rubrum-law-focus body>header#rb23-app-header {
-  background:var(--rd-chrome)!important;border-color:var(--bd);box-shadow:var(--rd-shadow);
-  border-radius:var(--rd-sheet-radius);padding-block:var(--rd-space-1)!important;
-  margin-bottom:var(--rd-space-2);
+html.rubrum-law-focus ::selection {background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit}
+/* Material: explicit non-nesting; internal buttons are flat, never frosted individually. */
+html.rubrum-law-focus {
+  --glass-host-shadow:inset 0 1px 0 var(--glass-edge-top),inset 0 -1px 0 var(--glass-edge-soft),
+    inset 1px 0 0 var(--glass-edge-soft),inset -1px 0 0 var(--glass-edge-soft),
+    inset 0 0 18px var(--glass-specular),var(--glass-shadow);
 }
-@supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))) {
-  @media (prefers-contrast:no-preference) and (forced-colors:none) {
-    html.rubrum-law-focus[data-rb22-material=glass] body>header#rb23-app-header {
-      background:rgb(var(--rd-chrome-rgb) / .95)!important;
-      -webkit-backdrop-filter:blur(16px) saturate(1.05);backdrop-filter:blur(16px) saturate(1.05);
-    }
+html.rubrum-law-focus body :is(.glass,header#rb23-app-header,#rb-primary-nav,.rb3-reading-toolbar,.rb3-pencil,.rb3-palette,#hb,#ts,.rb23-reader-menu,#st .sheet,dialog.rb2-dialog) {
+  --local-depth:20px;
+}
+html.rubrum-law-focus body :is(.glass--pill,#m .rb3-pencil,#m .rb3-palette,#hb,#ts,.rb23-reader-menu) {--local-depth:16px}
+html.rubrum-law-focus body :is(.glass--sheet,#st .sheet,dialog.rb2-dialog) {--local-depth:32px}
+html.rubrum-law-focus body :is(.glass,header#rb23-app-header,body>#rb-primary-nav,#m .rb3-reading-toolbar,#m>.rb3-pencil,#m>.rb3-pencil>.rb3-palette,#hb,#ts,.rb23-reader-menu,#st .sheet,dialog.rb2-dialog) {
+  background:var(--surface-2)!important;color:var(--text);border:0!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:var(--glass-host-shadow)!important;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  html.rubrum-law-focus[data-rb22-material=glass] body :is(.glass,header#rb23-app-header,body>#rb-primary-nav,#m .rb3-reading-toolbar,#m>.rb3-pencil,#m>.rb3-pencil>.rb3-palette,#hb,#ts,.rb23-reader-menu,#st .sheet,dialog.rb2-dialog) {
+    background:var(--glass-gradient),linear-gradient(var(--glass-fill),var(--glass-fill)),var(--glass-base)!important;
+    -webkit-backdrop-filter:blur(var(--local-depth)) saturate(180%) brightness(1.05)!important;
+    backdrop-filter:blur(var(--local-depth)) saturate(180%) brightness(1.05)!important;
   }
 }
-html.rubrum-law-focus body #rb23-app-header #rb-primary-nav .rbw-nav-action {
-  border-radius:var(--rd-control-radius);font-size:var(--rd-label);font-weight:620;
+html.rubrum-law-focus body #m>.rb3-pencil:has(.rb3-palette:not([hidden])) {
+  background:var(--surface-2)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 }
-html.rubrum-law-focus body #rb23-app-header #rb-primary-nav .rbw-nav-action[aria-current=page] {
-  color:var(--rd-ink-accent);background:var(--rb-selection)!important;font-weight:750;
-  box-shadow:inset 0 -2px 0 var(--rb-selection-edge)!important;
+html.rubrum-law-focus body>header#rb23-app-header::before,
+html.rubrum-law-focus body>#rb-primary-nav::before,
+html.rubrum-law-focus body #m .rb3-reading-toolbar::before {
+  content:"";display:block!important;position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  padding:1px;background:linear-gradient(135deg,var(--glass-rim-start),transparent 58%,var(--glass-rim-end));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
 }
-html.rubrum-law-focus body #rb23-app-header>:is(#phone-search,#gear) {
-  border-radius:var(--rd-control-radius);background:transparent!important;box-shadow:none;
+@supports (backdrop-filter:url(#rubrum-glass-rim)) {
+  html.rubrum-law-focus[data-rb22-material=glass][data-rb-glass-engine=chromium] body>header#rb23-app-header::before {
+    backdrop-filter:url(#rubrum-glass-rim);
+  }
 }
-html.rubrum-law-focus body #m .rb3-reading-toolbar {
-  background:transparent!important;border:0;border-bottom:1px solid var(--bd);
-  border-radius:0;padding:0 0 var(--rd-space-1);
+html.rubrum-law-focus[data-rb22-material=solid] body :is(header#rb23-app-header,#rb-primary-nav,.rb3-reading-toolbar)::before {
+  display:none!important;
 }
-html.rubrum-law-focus body #m .rb3-reading-toolbar :is(.rb2-icon,.rb3-cite) {
-  border-radius:var(--rd-control-radius);
+html.rubrum-law-focus body :is(dialog.rb2-dialog,#st .sheet,.rb23-reader-menu) {border-radius:var(--r-l)}
+html.rubrum-law-focus body dialog.rb2-dialog::backdrop,html.rubrum-law-focus body #st {
+  background:var(--glass-overlay);
 }
-html.rubrum-law-focus body #m .rb3-reading-toolbar :is(.rb2-icon,.rb3-cite) {background:transparent!important}
-html.rubrum-law-focus body #m .rb3-reading-toolbar .rb3-cite {color:var(--rd-ink-accent);font-weight:750}
-html.rubrum-law-focus body #m>.law-pencil.rb3-pencil {
-  border-radius:var(--rd-control-radius);background:var(--rd-chrome)!important;
-  border-color:var(--bd);box-shadow:none!important;
+html.rubrum-law-focus[data-rb22-material=glass] body dialog.rb2-dialog::backdrop {backdrop-filter:blur(4px)}
+html.rubrum-law-focus body .rb2-dialog>.rb2-dialog-head,html.rubrum-law-focus body #st .sheet>.sh {
+  background:var(--surface-2)!important;border-bottom:1px solid var(--line);box-shadow:none;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
-html.rubrum-law-focus body #m>.law-pencil.rb3-pencil>button {
-  background:transparent;border-radius:var(--rd-control-radius);min-height:var(--rd-hit);
+/* Controls and navigation */
+html.rubrum-law-focus body button.p:not(:disabled) {
+  background:var(--accent)!important;color:var(--on-accent)!important;box-shadow:none!important;border-color:transparent;
 }
-html.rubrum-law-focus body #m>.law-pencil.rb3-pencil[data-active=true]>.rb3-mode {
-  color:var(--rd-ink-accent);background:var(--rb-selection);
-}
-html.rubrum-law-focus body #m>.law-pencil.rb3-pencil>.rb3-palette {
-  border-radius:var(--rd-panel-radius);box-shadow:var(--rd-shadow);
-}
-html.rubrum-law-focus body #m #toc:not([open]) {
-  border-radius:var(--rd-control-radius);box-shadow:none!important;
-  background:transparent!important;border-color:transparent;margin-block:0 var(--rd-space-2);
-}
-html.rubrum-law-focus body #m .rb-law-paper {border-radius:var(--rd-panel-radius)}
-html.rubrum-law-focus body #m .rb-law-paper>.ph {padding-bottom:var(--rd-space-1);margin-bottom:var(--rd-space-3)}
-html.rubrum-law-focus body #m .rb-law-paper>.ph h2 {
-  font-family:var(--rd-serif);font-size:var(--rd-title);line-height:1.2;font-weight:700;letter-spacing:normal;
-}
-html.rubrum-law-focus body #m .rb-law-paper .rb2-law-caption {
-  font-size:var(--rd-caption);line-height:1.35;color:var(--mut);white-space:normal;
-  overflow-wrap:anywhere;margin-bottom:var(--rd-space-1);
-}
-html.rubrum-law-focus body #m .rb-law-paper>.txt {
-  color:var(--fg);line-height:1.52;max-inline-size:68ch;
-}
-html.rubrum-law-focus body .rb2-dialog {
-  color:var(--fg);background:var(--card)!important;border-radius:var(--rd-sheet-radius);
-  box-shadow:var(--rd-shadow);
-}
-html.rubrum-law-focus body .rb2-dialog-head h2,html.rubrum-law-focus body .rb3-empty h2 {
-  font-size:var(--rd-title);font-weight:700;line-height:1.25;overflow-wrap:anywhere;
-}
-html.rubrum-law-focus body .rb2-dialog .rb2-search-result {
-  border-radius:var(--rd-control-radius);background:var(--card);border-color:var(--bd);
-}
-html.rubrum-law-focus body .rb2-dialog .rb2-search-result[aria-selected=true] {
-  background:var(--rb-selection);border-color:var(--rb-selection-edge);
-}
-html.rubrum-law-focus body .rb2-dialog .rb2-search-result small {
-  color:var(--mut);overflow-wrap:anywhere;
-}
-html.rubrum-law-focus body .rb2-dialog .rb2-result-kind {color:var(--mut);overflow-wrap:anywhere}
-html.rubrum-law-focus body :is(.rb2-dialog,#m,#md,#st) :is(input:not([type=checkbox],[type=range],[type=file],[type=color]),select,textarea) {
-  border-color:var(--rb-control-edge);
-}
-html.rubrum-law-focus body .rb3-empty {border-radius:var(--rd-panel-radius);padding:var(--rd-space-4)}
-html.rubrum-law-focus body .rb3-empty-symbol {color:var(--rd-ink-accent);font-family:var(--rd-serif)}
-html.rubrum-law-focus body #m .rb2-mark-entry {border-radius:var(--rd-panel-radius)}
-html.rubrum-law-focus body #m .rb2-mark-quote {
-  border-inline-start-width:3px;padding-inline-start:var(--rd-space-3);
-}
-html.rubrum-law-focus body #m .rb2-mark-quote button {min-height:var(--rd-hit)}
-html.rubrum-law-focus body #m .rb2-mark-quote strong {font-size:var(--rd-caption)}
-html.rubrum-law-focus body :is(.rb3-reading-toolbar,.rb3-pencil,#rb23-app-header) button:not(:disabled) {
-  transition:background-color var(--rd-motion) var(--rd-ease),color var(--rd-motion) var(--rd-ease);
-}
-@media (hover:hover) {
-  html.rubrum-law-focus body #m .rb3-reading-toolbar button:not(:disabled):hover,
-  html.rubrum-law-focus body #rb23-app-header>:is(#phone-search,#gear):hover {background:var(--rb22-hover)!important}
+html.rubrum-law-focus body :is(button,input,select,textarea):not([type=checkbox],[type=radio],[type=range],[type=color]) {border-radius:var(--r-m)}
+html.rubrum-law-focus body :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea) {
+  border-color:var(--control-edge);color:var(--text);
 }
 html.rubrum-law-focus :is(button,a[href],summary,input,select,textarea):focus-visible {
-  outline:2px solid var(--rb-focus);outline-offset:2px;
+  outline:2px solid var(--accent)!important;outline-offset:2px;
 }
-html.rubrum-law-focus body #m .rb-law-paper :is(h2,mark):focus-visible {
-  outline:2px solid var(--rb-focus);outline-offset:3px;
+html.rubrum-law-focus .p:focus-visible {box-shadow:0 0 0 2px var(--focus-companion)!important;}
+html.rubrum-law-focus body>header#rb23-app-header {
+  border-radius:var(--r-pill);top:max(var(--s2),env(safe-area-inset-top,0px));
+  margin-bottom:var(--s2);padding-block:var(--s1)!important;
 }
-html.rubrum-law-focus body .rb-focus-material {
-  display:flex;align-items:center;gap:var(--rd-space-2);min-height:var(--rd-hit);
-  margin-block:var(--rd-space-1);cursor:pointer;
+html.rubrum-law-focus body #rb-primary-nav .rbw-nav-action {
+  min-height:var(--rd-hit);border:0!important;border-radius:var(--r-pill);font-size:var(--f2);font-weight:620;
 }
-html.rubrum-law-focus body .rb-focus-material input {accent-color:var(--ac)}
-@media (min-width:1020px) {
-  html.rubrum-law-focus:not(.rb24-ui-large) body>header#rb23-app-header>#rb-primary-nav {
-    justify-content:flex-start;padding-inline-start:var(--rd-space-2)!important;
+html.rubrum-law-focus body #rb-primary-nav .rbw-nav-action[aria-current=page] {
+  background:var(--accent-tint)!important;color:var(--text);font-weight:760;box-shadow:none!important;
+}
+html.rubrum-law-focus body #rb-primary-nav .rbw-nav-action[aria-current=page]::after {
+  content:"";inline-size:var(--s1);block-size:var(--s1);border-radius:var(--r-pill);background:currentColor;
+}
+html.rubrum-law-focus body :is(header#rb23-app-header,#rb-primary-nav,.rb3-reading-toolbar,.rb3-pencil) button:not(.p) {
+  color:var(--text);background:transparent;box-shadow:none;
+  transition:background var(--time-control) var(--ease),transform var(--time-control) var(--ease);
+}
+html.rubrum-law-focus body>header#rb23-app-header>:is(#phone-search,#gear) {
+  background:transparent!important;box-shadow:none;border-radius:var(--r-pill);
+}
+html.rubrum-law-focus body #gear::after {background:var(--accent);box-shadow:none}
+@media (hover:hover) {
+  html.rubrum-law-focus body :is(header#rb23-app-header,#rb-primary-nav,.rb3-reading-toolbar,.rb3-pencil) button:enabled:hover {
+    background:var(--glass-fill-hover)!important;
   }
-  html.rubrum-law-focus:not(.rb24-ui-large) body #rb23-app-header #rb-primary-nav .rbw-nav-action {
-    flex:0 0 auto;padding-inline:var(--rd-space-4);
-  }
-  html.rubrum-law-focus body #m .rb3-reading-toolbar {max-inline-size:36rem}
 }
-@media (max-width:430px) {
-  html.rubrum-law-focus body #m .rb-law-paper {padding:var(--rd-space-3)}
-  html.rubrum-law-focus body #rb23-app-header #rb-primary-nav .rbw-nav-action {
-    font-size:var(--rd-caption);
-  }
+html.rubrum-law-focus body :is(header#rb23-app-header,#rb-primary-nav,.rb3-reading-toolbar,.rb3-pencil) button:enabled:active {
+  transform:scale(.97);
 }
-@media (prefers-reduced-motion:reduce) {
-  html.rubrum-law-focus body :is(.rb3-reading-toolbar,.rb3-pencil,#rb23-app-header) button {transition:none!important}
+/* Reader: layout hierarchy, no cosmetic card around the running type. */
+html.rubrum-law-focus body #m .rb2-reader-head {max-width:var(--reading-width);margin:0 auto var(--s2)}
+html.rubrum-law-focus body #m .rb3-reading-toolbar {
+  position:relative;border-radius:var(--r-l);padding:var(--s1);
 }
-@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
+html.rubrum-law-focus body #m .rb3-reading-toolbar .rb2-icon {
+  min-width:var(--rd-hit);min-height:var(--rd-hit);margin:0;background:transparent!important;
+}
+html.rubrum-law-focus body #m .rb3-reading-toolbar .rb3-cite {
+  background:transparent!important;color:var(--text);font-weight:730;
+}
+html.rubrum-law-focus body #m .rb3-reading-toolbar>.norm-nav {
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html.rubrum-law-focus body .rb-glass-reader-actions {
+  flex:0 0 auto;display:flex;justify-content:center;align-items:center;gap:var(--s1);
+}
+html.rubrum-law-focus body .rb-glass-reader-actions button {
+  min-width:var(--rd-hit);min-height:var(--rd-hit);margin:0!important;padding:var(--s1);
+}
+html.rubrum-law-focus body .rb-glass-star {font-size:var(--f5);line-height:1}
+html.rubrum-law-focus body .rb-glass-pencil-label {
+  position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;
+}
+html.rubrum-law-focus body .rb-glass-reader-actions .rb3-mode {display:grid;place-items:center}
+html.rubrum-law-focus body .rb-glass-reader-actions .rb3-mode .rb3-mode-color {display:inline-grid;width:19px;height:19px;flex:none;border-radius:var(--r-pill);place-items:center;}
+html.rubrum-law-focus body .rb-glass-reader-actions .rb3-mode[aria-pressed=true] {
+  background:var(--accent-tint);box-shadow:inset 0 -2px 0 currentColor;
+}
+html.rubrum-law-focus body .rb3-mode-color::before {content:'✎';font-style:normal;font-size:var(--f4)}
+html.rubrum-law-focus body .rb3-mode[aria-pressed=true] .rb3-mode-color::before {display:none}
+html.rubrum-law-focus body #m>.law-pencil.rb3-pencil[data-active=false] {display:none!important}
+html.rubrum-law-focus body #m>.law-pencil.rb3-pencil[data-active=true] {
+  display:grid!important;grid-template-columns:minmax(0,1fr) var(--rd-hit) var(--rd-hit);
+  align-items:center;justify-self:center;gap:var(--s1);width:min(100%,16rem);
+  margin:0 auto var(--s2);padding:var(--s1) var(--s2);border-radius:var(--r-pill);
+}
+html.rubrum-law-focus body #m>.law-pencil.rb3-pencil>.rb-glass-pencil-current {
+  display:block!important;
+  font-size:var(--f2);font-weight:700;overflow-wrap:anywhere;line-height:1.15;
+}
+html.rubrum-law-focus body #m>.law-pencil.rb3-pencil>.rb3-palette {
+  border-radius:var(--r-l);display:grid!important;grid-template-columns:repeat(5,var(--rd-hit));
+  gap:0;padding:var(--s1);width:max-content;max-width:100%;
+}
+html.rubrum-law-focus body #m>.law-pencil.rb3-pencil>.rb3-palette[hidden] {display:none!important}
+html.rubrum-law-focus body #m>.law-pencil.rb3-pencil>.rb3-palette button {box-sizing:border-box;padding:0;width:var(--rd-hit);min-width:var(--rd-hit)}
+html.rubrum-law-focus body #m .rb3-palette button i {
+  inline-size:28px;block-size:28px;border:1px solid var(--swatch-rim);
+}
+html.rubrum-law-focus body #m .rb3-palette button[aria-pressed=true] i {outline-color:var(--accent);}
+html.rubrum-law-focus body #m .rb-law-paper {
+  max-inline-size:var(--reading-width);margin-inline:auto;padding-inline:0!important;
+  background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important;
+}
+html.rubrum-law-focus body #m .rb-law-paper.star {border:0!important}
+html.rubrum-law-focus body #m .rb-law-paper>.ph:not(.rb-glass-heading-duplicate) {
+  border:0;padding:0;margin:0 0 var(--s2);
+}
+html.rubrum-law-focus body #m .rb-law-paper>.ph:has(>span:empty) >span {display:none}
+html.rubrum-law-focus body #m .rb-law-paper .ph button[aria-label="Zum Inhaltsverzeichnis"] {display:none}
+html.rubrum-law-focus body #m .rb-law-paper .ph.rb-glass-heading-duplicate {
+  position:relative;height:0;padding:0;margin:0;border:0;
+}
+html.rubrum-law-focus body #m .rb-law-paper .ph.rb-glass-heading-duplicate h2 {
+  position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;
+}
+html.rubrum-law-focus body #m .rb-law-paper:has(.ph h2:focus-visible)>.txt {
+  outline:2px solid var(--accent);outline-offset:var(--s1);
+}
+html.rubrum-law-focus body #m .rb-law-paper .rb2-law-caption {
+  font-size:var(--f2);line-height:1.4;margin-bottom:var(--s2);white-space:normal;color:var(--text-muted);
+}
+html.rubrum-law-focus body #m .rb-law-paper>.txt {
+  color:var(--text);margin-inline:0;max-inline-size:none;line-height:var(--rb2-law-leading,var(--law-leading));
+}
+html.rubrum-law-focus body #m .rb-law-paper>.txt a {color:var(--accent-ink)}
+html.rubrum-law-focus body #m #toc[hidden] {display:none!important}
+html.rubrum-law-focus body .rb-glass-toc #toc {
+  margin:0;padding:0;border:0;box-shadow:none;background:transparent;
+}
+html.rubrum-law-focus body .rb-glass-toc #toc>summary {display:none}
+html.rubrum-law-focus body .rb-glass-toc :is(.tg,.tl,.tsec) {max-inline-size:100%;min-inline-size:0}
+html.rubrum-law-focus body .rb-glass-toc #toc .tr {min-height:var(--rd-hit);white-space:normal}
+html.rubrum-law-focus body .rb-glass-toc #toc .tt {white-space:normal;overflow-wrap:anywhere}
+/* Marks: retained numeric keys, warm orange is never the default highlight. */
+html.rubrum-law-focus .txt mark.h0 {--mark-fill:var(--hl-yellow)}
+html.rubrum-law-focus .txt mark.h1 {--mark-fill:var(--hl-green)}
+html.rubrum-law-focus .txt mark.h2 {--mark-fill:var(--hl-red)}
+html.rubrum-law-focus .txt mark.h3 {--mark-fill:var(--hl-blue)}
+html.rubrum-law-focus .txt mark.h4 {--mark-fill:var(--hl-violet)}
+html.rubrum-law-focus:not([data-rb-custom-h0]) .txt mark.h0:not(.rb2-underline),
+html.rubrum-law-focus:not([data-rb-custom-h1]) .txt mark.h1:not(.rb2-underline),
+html.rubrum-law-focus:not([data-rb-custom-h2]) .txt mark.h2:not(.rb2-underline),
+html.rubrum-law-focus:not([data-rb-custom-h3]) .txt mark.h3:not(.rb2-underline),
+html.rubrum-law-focus:not([data-rb-custom-h4]) .txt mark.h4:not(.rb2-underline) {
+  --rb2-ink-0:var(--text);--rb2-ink-1:var(--text);--rb2-ink-2:var(--text);--rb2-ink-3:var(--text);--rb2-ink-4:var(--text);
+  background:var(--mark-fill);
+}
+html.rubrum-law-focus .txt mark {border-radius:3px;padding-inline:1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+html.rubrum-law-focus body #hb {border-radius:var(--r-l);max-inline-size:calc(100vw - var(--s3));padding:var(--s1) var(--s2);}
+html.rubrum-law-focus body #hb button.cb {border:8px solid var(--surface-2);border-radius:var(--r-pill)}
+html.rubrum-law-focus body #m .rb2-mark-entry {
+  border:0;border-radius:var(--r-l);background:var(--surface)!important;box-shadow:none!important;
+}
+html.rubrum-law-focus body #m .rb2-mark-quote {
+  border-inline-start-width:3px;padding-inline-start:var(--s3);background:transparent!important;
+}
+html.rubrum-law-focus body #m .rb2-mark-quote button {
+  min-height:var(--rd-hit);background:transparent;box-shadow:none;font-weight:450;
+}
+html.rubrum-law-focus body #m .rb2-mark-quote strong {font-size:var(--f1);color:var(--text-muted)}
+/* Search, settings & secondary surfaces */
+html.rubrum-law-focus body .rb2-dialog-head h2,html.rubrum-law-focus body .rb3-empty h2 {
+  font-size:var(--f5);font-weight:710;line-height:1.2;overflow-wrap:anywhere;
+}
+html.rubrum-law-focus body .rb-glass-search .rb2-search-result {
+  display:flex;flex-direction:column;align-items:flex-start;
+  border:0;background:transparent;border-radius:var(--r-m);box-shadow:none;text-align:start;
+}
+html.rubrum-law-focus body .rb-glass-search .rb2-search-result[aria-selected=true] {background:var(--accent-tint)}
+html.rubrum-law-focus body .rb-glass-search .rb2-search-result :is(small,.rb2-result-kind) {color:var(--text-muted);}
+html.rubrum-law-focus body .rb-glass-search .rb-glass-select {border-radius:var(--r-pill)}
+html.rubrum-law-focus body .rb-glass-search input[role=combobox] {font-size:var(--f4);background:var(--surface-2)}
+html.rubrum-law-focus body :is(.rb3-empty,.rb-glass-settings-group,#st .settings-data,#st #lg) {
+  background:var(--surface)!important;border:0;border-radius:var(--r-l);padding:var(--s3);
+}
+html.rubrum-law-focus body #st .rb-glass-advanced>summary {min-height:var(--rd-hit);align-content:center;cursor:pointer}
+html.rubrum-law-focus body #st .rb-focus-display {
+  display:block;margin:0 0 var(--s2);padding:0;border:0;min-inline-size:0;
+}
+html.rubrum-law-focus body .rb-focus-display legend {color:var(--text-muted);font-size:var(--f2);margin-bottom:var(--s2)}
+html.rubrum-law-focus body .rb-glass-segment {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s1);background:var(--surface-2);border-radius:var(--r-pill);padding:var(--s1)}
+html.rubrum-law-focus body .rb-glass-segment label {position:relative;cursor:pointer}
+html.rubrum-law-focus body .rb-glass-segment label>input {
+  position:absolute;inset:0;margin:0;inline-size:100%;block-size:100%;opacity:0;cursor:pointer;
+}
+html.rubrum-law-focus body .rb-glass-segment label>span {
+  display:grid;place-items:center;min-block-size:var(--rd-hit);border-radius:var(--r-pill);
+  overflow-wrap:anywhere;text-align:center;padding:var(--s1);color:var(--text);
+}
+html.rubrum-law-focus body .rb-glass-segment label>input:checked+span {background:var(--accent-tint);font-weight:750}
+html.rubrum-law-focus body :is(.rb-focus-material,.rb-glass-settings-row) {
+  display:flex;align-items:center;gap:var(--s2);justify-content:space-between;min-height:var(--rd-hit);
+  width:100%;margin:0;padding:var(--s2) 0;cursor:pointer;background:transparent!important;
+  border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;
+}
+html.rubrum-law-focus body .rb-focus-material input {
+  appearance:none;flex:none;width:44px;height:24px;border-radius:var(--r-pill);
+  background:var(--control-edge);border:2px solid transparent;cursor:pointer;margin:0;order:1;
+}
+html.rubrum-law-focus body .rb-focus-material input::before {
+  content:"";display:block;width:20px;height:20px;border-radius:var(--r-pill);background:var(--surface);
+  transform:translateX(0);transition:transform var(--time-control) var(--ease);
+}
+html.rubrum-law-focus body .rb-focus-material input:checked {background:var(--accent)}
+html.rubrum-law-focus body .rb-focus-material input:checked::before {transform:translateX(20px)}
+html.rubrum-law-focus body .rb-glass-segment input:focus-visible+span {outline:2px solid var(--accent);outline-offset:2px}
+html.rubrum-law-focus body #st .rowb button,html.rubrum-law-focus body #stx {min-height:var(--rd-hit)}
+/* Responsive, preferences & fallback */
+@media(max-width:600px) {
   html.rubrum-law-focus body>header#rb23-app-header {
-    background:var(--rd-chrome)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    grid-template-columns:minmax(0,1fr) var(--rd-hit) var(--rd-hit)!important;margin-inline:var(--s2);
+  }
+  html.rubrum-law-focus body>header#rb23-app-header>#brand-home {
+    display:flex!important;grid-area:1 / 1;padding-inline:var(--s2);min-width:0;
+  }
+  html.rubrum-law-focus body>header#rb23-app-header>#phone-search {grid-area:1 / 2}
+  html.rubrum-law-focus body>header#rb23-app-header>#gear {grid-area:1 / 3}
+  html.rubrum-law-focus body>#rb-primary-nav {
+    display:flex!important;position:fixed!important;top:auto!important;left:max(var(--s2),env(safe-area-inset-left,0px))!important;right:max(var(--s2),env(safe-area-inset-right,0px))!important;
+    bottom:calc(var(--s2) + env(safe-area-inset-bottom,0px))!important;transform:none!important;
+    justify-content:stretch;min-width:0;width:auto!important;max-width:440px;margin-inline:auto!important;
+    z-index:var(--rb23-z-header);border-radius:var(--r-pill);padding:var(--s1)!important;gap:var(--s1);
+  }
+  html.rubrum-law-focus body>#rb-primary-nav .rbw-nav-action {
+    display:flex;min-width:0;max-width:100%;flex:1;flex-direction:row;align-items:center;justify-content:center;
+    padding:var(--s1);gap:var(--s1);white-space:normal;overflow-wrap:anywhere;height:auto;
+    font-size:var(--f1);letter-spacing:normal;
+  }
+  html.rubrum-law-focus body>#rb-primary-nav .rbw-nav-action svg {width:18px;height:18px;flex:none;}
+  html.rubrum-law-focus body #app>#m {padding-bottom:max(72px,var(--rb23-bottom-space,72px))}
+  html.rubrum-law-focus body #m .rb3-reading-toolbar {flex-wrap:wrap;justify-content:center}
+  html.rubrum-law-focus body #m .rb3-reading-toolbar>.norm-nav {flex:1;min-width:10ch}
+  html.rubrum-law-focus body .rb-glass-reader-actions {
+    flex-basis:100%;border-top:1px solid var(--line);padding-top:var(--s1);
+  }
+  html.rubrum-law-focus body #st {align-items:flex-end;padding:var(--s2)}
+  html.rubrum-law-focus body #st>.sheet {max-height:calc(var(--usable-height,100dvh) - var(--s3));padding-bottom:max(var(--s3),env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:600px) {
+  html.rubrum-law-focus body>#rb-primary-nav {isolation:isolate;}
+  html.rubrum-law-focus body>#rb-primary-nav::after {
+    content:"";position:absolute;top:var(--s1);bottom:var(--s1);left:var(--s1);
+    width:calc((100% - 3 * var(--s1))/2);border-radius:var(--r-pill);pointer-events:none;
+    background:var(--accent-tint);transition:transform var(--time-pop) var(--ease);
+  }
+  html.rubrum-law-focus body>#rb-primary-nav:has([data-section=sum][aria-current=page])::after {
+    transform:translateX(calc(100% + var(--s1)));
+  }
+  html.rubrum-law-focus body>#rb-primary-nav .rbw-nav-action {position:relative;z-index:1;}
+  html.rubrum-law-focus body>#rb-primary-nav .rbw-nav-action[aria-current=page] {background:transparent!important;}
+}
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes rb-glass-appear {from {opacity:0;translate:0 var(--s1)} to {opacity:1;translate:0 0}}
+  html.rubrum-law-focus body :is(.rb3-palette:not([hidden]),.rb23-reader-menu:popover-open) {
+    animation:rb-glass-appear var(--time-pop) var(--ease) both;
+  }
+  html.rubrum-law-focus body :is(#st .sheet,dialog.rb2-dialog[open]) {
+    animation:rb-glass-appear var(--time-sheet) var(--ease) both;
   }
 }
-@media (forced-colors:active) {
-  html.rubrum-law-focus body #rb23-app-header #rb-primary-nav .rbw-nav-action[aria-current=page] {border:2px solid Highlight}
-  html.rubrum-law-focus body .rb2-dialog .rb2-search-result[aria-selected=true] {border:2px solid Highlight}
-  html.rubrum-law-focus :focus-visible {outline-color:Highlight!important}
+@media(max-width:340px) {
+  html.rubrum-law-focus.rb24-ui-large body>#rb-primary-nav .rbw-nav-action svg {display:none}
 }
+@media(min-width:1020px) {
+  html.rubrum-law-focus body #rb23-app-header>#rb-primary-nav {justify-content:flex-start;padding-inline-start:var(--s2)!important}
+  html.rubrum-law-focus body #rb23-app-header #rb-primary-nav .rbw-nav-action {flex:0 0 auto;padding-inline:var(--s3)}
+}
+@media(prefers-reduced-motion:reduce) {
+  html.rubrum-law-focus body>#rb-primary-nav::after {transition:none!important}
+  html.rubrum-law-focus body :is(button,.rb-focus-material input::before,dialog,#st .sheet) {animation:none!important;transition:none!important;transform:none;}
+  html.rubrum-law-focus body .rb-focus-material input:checked::before {transform:translateX(20px)}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
+  html.rubrum-law-focus body :is(.glass,header#rb23-app-header,body>#rb-primary-nav,#m .rb3-reading-toolbar,#m>.rb3-pencil,#m>.rb3-pencil>.rb3-palette,#hb,#ts,.rb23-reader-menu,#st .sheet,dialog.rb2-dialog) {
+    background:var(--surface-2)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+  html.rubrum-law-focus body dialog.rb2-dialog::backdrop {backdrop-filter:none!important}
+}
+@media(forced-colors:active) {
+  html.rubrum-law-focus body #rb-primary-nav .rbw-nav-action[aria-current=page] {border:2px solid Highlight!important}
+  html.rubrum-law-focus :focus-visible {outline-color:Highlight!important}
+  html.rubrum-law-focus body .rb-focus-material input:checked {forced-color-adjust:none}
+}
+}
+@media print {
+  html.rubrum-law-focus .rb-glass-svg {display:none}
+  html.rubrum-law-focus:not([data-rb-custom-h4]) #m mark.h4 {background:#e8c5f8!important}
 }
